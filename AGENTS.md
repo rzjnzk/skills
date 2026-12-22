@@ -1,22 +1,34 @@
-# Agent skills index
+# Agent skills router
 
-Any AI agent working for rzjnzk, whether GitHub Copilot in VS Code, the Grok API, a Grok Bot, plain Grok chat, or another assistant, should read this file first and apply every matching skill automatically, without waiting for the user to name one. The source of truth is the repository https://github.com/rzjnzk/skills on branch `master`; each skill is a folder under `skills/` containing a `SKILL.md`.
+Read this file first when working with skills from https://github.com/rzjnzk/skills on branch `master`. Each skill lives in a folder under `skills/` containing a `SKILL.md`.
 
-| Skill | Path | When to use | Notes |
-|---|---|---|---|
-| `rzjnzk-writing-style` | `skills/rzjnzk-writing-style/SKILL.md` | Writing any English prose for rzjnzk into a file or artefact, such as a README, documentation, code comments, commit messages, or Anki card fields | Not for chat replies. Applies alongside every other skill that writes to files |
-| `umbrella-commit` | `skills/umbrella-commit/SKILL.md` | Writing or making a commit: 'write a commit', 'commit this', `/commit`, `/umbrella-commit`, or committing staged changes | 50-character umbrella subject, 74-character imperative paragraphs, `git commit -F`, and the trailer `Is-ai-assisted-commit-message: true` |
-| `rzjnzk-posix-sh` | `skills/rzjnzk-posix-sh/SKILL.md` | Writing or editing a shell script for rzjnzk, or porting a tool to `sh` | Portable POSIX `sh` taken from his scripts in `~/.u` |
-| `general-approach` | `skills/general-approach/SKILL.md` | Designing, planning, architecting, or writing software or tools for rzjnzk, starting a new project, or choosing structure | rzjnzk's general approach: a modular, cross-platform core with OS connectors and separate GUIs. Windows primary; Linux and Mac secondary |
-| `caveman` | `skills/caveman/SKILL.md` | `/caveman`, 'caveman mode', 'talk like caveman', 'be brief', or 'less tokens' | Terse chat replies that keep every technical fact. Stays on until 'stop caveman' or 'normal mode'. Third-party |
-| `ultracave` | `skills/ultracave/SKILL.md` | Only on `/ultracave` or `/caveman ultra` | `disable-model-invocation: true`. Maximum compression. Third-party |
-| `megacave` | `skills/megacave/SKILL.md` | Only on `/megacave` or `/caveman wenyan` | `disable-model-invocation: true`. Classical Chinese register with technical terms verbatim. Third-party |
-| `xai-usage-check` | `skills/xai-usage-check/SKILL.md` | Questions about xAI API spend, token usage, prepaid balance, invoice, or spending limits, or about SuperGrok, Grok app, or Grok Bot quota | Runs `skills/xai-usage-check/scripts/xai_usage_check.py`. Needs network; `XAI_API_KEY` and `XAI_MANAGEMENT_KEY` from the environment or a `.env` file. Consumer quotas are static text. Self-updating. Works from Grok chat, a Grok Bot, the xAI API, or Copilot, given network access |
+If pointed to this repository remotely without a local installation, ask whether to read skills remotely on demand or install them locally; if the user chooses installation, install autonomously if able or provide the relevant install command.
 
-## How to use
+## Category routes
 
-Match the user's request against the 'When to use' column, and apply every skill that matches. Read the matching `SKILL.md` in full before acting, together with any files it references. A skill that runs a script needs a surface with network access, not a sandboxed code executor. A skill marked `disable-model-invocation: true` activates only on its explicit command. If no skill matches, say so and proceed normally.
+Open only the route files whose `open_when` condition matches the current task so startup token usage stays minimal. Resolve route files locally first, or fetch the matching raw path from the repository remote when reading remotely.
+
+| route | relative_path | open_when |
+|---|---|---|
+| `authoring-and-style` | `agent-routes/authoring-and-style.md` | Writing English prose to files, writing or editing POSIX `sh` scripts, designing or architecting software, or writing git commits |
+| `workflow-and-interaction` | `agent-routes/workflow-and-interaction.md` | Starting a multi-step autonomous task with unresolved choices or trade-offs, or toggling terse chat reply modes |
+| `skill-management` | `agent-routes/skill-management.md` | Creating, extracting, auditing, modularising, renaming, deleting, or explicitly loading skills |
+| `tools-and-usage` | `agent-routes/tools-and-usage.md` | Checking xAI API spend, token usage, prepaid balance, invoices, limits, or Grok quotas |
+
+## Activation and overrides
+
+Each route table defines an `activation` value for every skill:
+
+- `auto`: load and apply the skill automatically whenever `trigger_condition` matches.
+- `ask`: pause and ask the user whether to apply the skill whenever `trigger_condition` matches.
+- `manual`: never activate proactively; apply only when explicitly invoked by the user or referenced by another active skill.
+
+Direct user instructions, project `AGENTS.md` files, and agent memory always override any route's `trigger_condition` and `activation` setting.
+
+## Modular skill resolution
+
+Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
 
 ## Maintenance
 
-Update this file in the same commit whenever a skill is added, renamed, removed, or has its description changed. `xai-usage-check` may propose edits to its own script when the probed capabilities change; accept them only after the user answers 'y'.
+Update `AGENTS.md`, the relevant `agent-routes/<category>.md` table, and `README.md` in the same commit whenever a skill is added, renamed, deleted, or has its purpose, trigger condition, or activation mode changed.

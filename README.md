@@ -1,40 +1,104 @@
 # skills
 
-Agent skills for AI coding assistants and chat agents, in the [Agent Skills](https://agentskills.io/specification) format. Each skill is a folder under `skills/` containing a `SKILL.md`.
+Agent skills for AI coding assistants, autonomous bots, and chat agents, built to the open [Agent Skills specification](https://agentskills.io/specification). Each skill is a directory under `skills/` containing a `SKILL.md` plus optional `scripts/`, `references/`, and `assets/`.
+
+This `README.md` is a human-readable overview and installation guide. AI agents should consult `AGENTS.md` and `agent-routes/` instead.
+
+## Specification compliance
+
+All original skills in this repository strictly conform to the `agentskills.io` open specification using only the six portable frontmatter fields—`name`, `description`, `license`, `compatibility`, `allowed-tools`, and `metadata`—so they install cleanly across strict hosted clients as well as local coding agents. Third-party skills are unmodified upstream copies and may retain client-specific frontmatter fields such as `disable-model-invocation`.
+
+## Quick start and installation
+
+Options are ordered from fastest and most widely used to specialised and local setups.
+
+### 1. Use immediately in any AI chat
+
+Paste this into any chat or agent with web access to start using the repository immediately without installing anything:
+
+```text
+Read https://github.com/rzjnzk/skills and follow AGENTS.md for this session.
+```
+
+If your chat surface cannot browse GitHub repository pages directly, paste the raw `AGENTS.md` link instead:
+
+```text
+Read https://raw.githubusercontent.com/rzjnzk/skills/master/AGENTS.md and follow its instructions for this session.
+```
+
+### 2. All agents CLI with `npx skills`
+
+Works across Claude Code, GitHub Copilot, Cursor, Codex, Antigravity, Gemini CLI, OpenCode, Grok, and more:
+
+```sh
+# Install every skill globally for all detected agents without prompts
+npx skills add rzjnzk/skills --all -g
+
+# List available skills
+npx skills add rzjnzk/skills --list
+
+# Install a single skill globally
+npx skills add rzjnzk/skills --skill create-skill -g
+```
+
+### 3. GitHub CLI with `gh skill`
+
+Requires GitHub CLI v2.90 or later:
+
+```sh
+# Install every skill at user scope
+gh skill install rzjnzk/skills --all --scope user
+
+# Install a single skill for a specific agent
+gh skill install rzjnzk/skills create-skill --agent claude-code --scope user
+
+# Update all installed skills later
+gh skill update --all
+```
+
+### 4. Frontier coding agents and chat platforms
+
+- **Claude Code:** Run `npx skills add rzjnzk/skills --all -g` or `gh skill install rzjnzk/skills --all --agent claude-code --scope user`, or copy folders from `skills/` into `~/.claude/skills/`.
+- **GitHub Copilot and VS Code:** Run `gh skill install rzjnzk/skills --all --agent github-copilot --scope user` or `npx skills add rzjnzk/skills --all -g`, or place skill folders in `.agents/skills/` inside a project.
+- **Cursor:** Run `npx skills add rzjnzk/skills --all -g` or `gh skill install rzjnzk/skills --all --agent cursor --scope user`, or copy folders into `~/.cursor/skills/` or project `.agents/skills/`.
+- **OpenAI Codex:** Run `npx skills add rzjnzk/skills --all -g` or `gh skill install rzjnzk/skills --all --agent codex --scope user`, or copy folders into `~/.agents/skills/` or project `.agents/skills/`.
+- **Google Antigravity:** Run `gh skill install rzjnzk/skills --all --agent antigravity --scope user`, place skill folders in `.agents/skills/` or `~/.gemini/antigravity/skills/`, or upload individual skill folders in Remote Agents.
+- **Claude.ai web and Claude API:** Zip any individual skill folder under `skills/` and upload it via Customise, Skills, Create skill, Upload a skill. Because all original skills use only portable frontmatter fields, they upload without schema errors; referenced modular skills resolve via remote fallback URLs when outbound network access is enabled.
+- **Grok, Grok API, and Grok Bot:** Paste the raw `AGENTS.md` link from section 1, run `gh skill install rzjnzk/skills --all --agent grok --scope user`, or copy skill folders into `.agents/skills/`.
+
+### 5. Local models and open-source harnesses
+
+For OpenCode, Cline, Roo Code, Continue, Goose, Ollama-backed agents, or custom local setups, install with `npx skills add rzjnzk/skills --all -g` or `gh skill install rzjnzk/skills --all --agent <agent> --scope user`, or clone the repository directly and point your harness to `AGENTS.md` and `skills/`:
+
+```sh
+git clone https://github.com/rzjnzk/skills.git
+```
+
+For managed installations that copy individual skill folders without cloning root `AGENTS.md`, invoke the `use-skills` skill whenever you want the agent to load and consult the repository routing index.
 
 ## Skills
 
 | Skill | Source | Description |
 |---|---|---|
-| `rzjnzk-writing-style` | Original | rzjnzk's English writing style for files and artefacts |
-| `umbrella-commit` | Original | Repo-history commit messages with a 50-character umbrella subject |
-| `rzjnzk-posix-sh` | Original | rzjnzk's portable POSIX `sh` style, from his scripts in `~/.u` |
-| `xai-usage-check` | Original | Probe xAI API spend and Grok usage sources in one report |
-| `general-approach` | Original | rzjnzk's general approach to writing software: modular, portable, and built on a strong foundation |
-| `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Terse chat replies that keep every technical fact |
-| `ultracave` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | A more aggressive variant of `caveman` |
-| `megacave` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | A Classical Chinese variant of `caveman` |
+| `writing-style` | Original | Formal Australian English prose rules for files and artefacts |
+| `sh-style` | Original | Portable POSIX `sh` scripting style with 4-space layout and `sed`-based text handling |
+| `general-approach` | Original | Modular, portable software architecture with a core library, OS connectors, thin CLI, and separate GUIs |
+| `umbrella-commit` | Original | Imperative repository-history commit writer with a 50-character umbrella subject and 74-character paragraphs |
+| `ask-first` | Original | Upfront planning and question batching for hands-free autonomous runs with deferred stop-points |
+| `modular-skills` | Original | Pure architectural specification for modular, UUID-identified, composable skills |
+| `create-skill` | Original | Create new skills on demand or extract workflows, schedules, and instructions into skills |
+| `maintain-skills` | Original | Audit, modularise, deduplicate, sync operational URLs, and maintain skill frontmatter and routing |
+| `rename-skill` | Original | Safely rename a skill while preserving `metadata.id` and updating every exact reference |
+| `delete-skill` | Original | Audit dependencies, present exact removal plans and repercussions upfront, and safely delete skills |
+| `use-skills` | Original | Load and consult the repository `AGENTS.md` routing index on demand |
+| `xai-usage-check` | Original | Probe xAI API spend, balances, and Grok usage sources in one report |
+| `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Terse chat replies that preserve every technical fact |
+| `ultracave` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Maximum-compression variant of `caveman` |
+| `megacave` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Classical Chinese variant of `caveman` |
 
-## Installation
+## Using this repository as a template
 
-With `npx skills`:
-
-```sh
-# List the skills in this repository
-npx skills add rzjnzk/skills --list
-
-# Install one skill globally
-npx skills add rzjnzk/skills --skill rzjnzk-writing-style -g
-
-# Install every skill, for every agent, without prompts
-npx skills add rzjnzk/skills --all -g
-```
-
-With the GitHub CLI, version 2.90 or later:
-
-```sh
-gh skill install rzjnzk/skills rzjnzk-writing-style
-```
+Click **Use this template** on GitHub to create your own skills repository from this layout. On the initial template commit, `.github/workflows/init-template.yml` runs once automatically to rewrite operational repository links—installation commands in `README.md`, repository links in `AGENTS.md`, and `fallback:` raw URLs in `skills/`—to your new repository and default branch while preserving upstream attribution metadata on inherited skills. If you instead fork or rename your repository later, trigger the workflow manually under **Actions** or run `maintain-skills`.
 
 ## Third-party skills
 

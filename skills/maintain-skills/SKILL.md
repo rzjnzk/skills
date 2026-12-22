@@ -1,0 +1,91 @@
+---
+name: maintain-skills
+description: >
+    Audit, modularise, deduplicate, and perform housekeeping on a skills
+    repository or collection. Ensures immutable UUIDv4 identities, ordered
+    attribution metadata, accurate `compatibility` and `allowed-tools`,
+    modified-only copyright year updates, safe migration of outdated
+    references, operational URL syncing on forks or renames, and routing
+    consistency.
+compatibility: >
+    Requires read and write access to the target skills collection; optional
+    `git` access to inspect remotes and per-skill modification years.
+metadata:
+    id: 8ddbf255-900c-4399-8852-4d9609f31da9
+    source: https://github.com/rzjnzk/skills
+    author: Robert Zack Jaidyn Norris-Karr
+    author-url: https://github.com/rzjnzk
+    copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+---
+
+# Maintain and modularise a skills collection
+
+`metadata.id`: `8ddbf255-900c-4399-8852-4d9609f31da9`
+`compatibility`: Requires read and write access to the target skills collection; optional `git` access to inspect remotes and per-skill modification years.
+
+Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
+
+Use skill:
+
+```yaml
+skill: ask-first
+metadata.id: 112f7dc2-be25-4486-93b4-dce93da339b5
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/ask-first/SKILL.md
+```
+
+Use skill:
+
+```yaml
+skill: modular-skills
+metadata.id: 59bf2e14-34ba-4f5d-aacb-660817958eb1
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-skills/SKILL.md
+```
+
+Use skill:
+
+```yaml
+skill: writing-style
+metadata.id: 4d353e9b-c94d-4b3b-a839-05d3d368e9fc
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/writing-style/SKILL.md
+context: |
+    Apply to all English prose written or revised during maintenance unless the target repository specifies a different style guide.
+```
+
+## Scope and third-party protection
+
+- Identify the target repository or skills collection and inventory every `SKILL.md`.
+- Skip unmodified third-party skills—recognised by bundled upstream `LICENSE` or `NOTICE` files or third-party notes in `README.md`—unless the user explicitly instructs otherwise.
+
+## Audit checklist
+
+Inspect the collection thoroughly before proposing edits:
+
+1. **Identities and frontmatter housekeeping:**
+    - Confirm every original skill—whether altered or unaltered, referenced or unreferenced—has a unique UUIDv4 in `metadata.id` and an identical `` `metadata.id`: `<uuid>` `` line directly below `# Title`.
+    - Enforce 4-space YAML frontmatter and code-block indentation unless a skill's language style specifies otherwise.
+    - Enforce portable `agentskills.io` frontmatter fields only, with `metadata` ordered as `id`, `source`, `author`, `author-url`, and `copyright`.
+    - Check `compatibility` against actual skill behaviour: include it in both frontmatter and body only when specific environment requirements exist, and remove stale entries.
+    - Check `allowed-tools` against actual tool needs: keep entries accurate and minimal, and remove overly broad or unnecessary pre-approvals.
+    - **Copyright years:** Update a skill's copyright end year—such as `2026` to `2026–2027`—only when that skill was substantively modified in that year, verified via `git log -1 --format=%ad --date=format:%Y -- <skill-dir>` or edits made during the current run. Never bump copyright years on unmodified skills.
+
+2. **Deduplication and modular extraction:**
+    - Find instructions shared across two or more original skills that have an identical effect.
+    - Propose replacing duplicated blocks with a canonical `Use skill:` YAML reference to an existing skill or to a newly extracted shared skill, strictly preserving every nuance, edge case, and context-specific detail.
+
+3. **Safe reference migration:**
+    - Detect references written under older specifications, manual prose pointers, or incompatible conventions.
+    - Never overwrite them silently: present each candidate migration, explain what appears to be a cross-skill reference, and request explicit confirmation via `ask-first` in case the original form was intentional or misidentified.
+
+4. **Operational URL sync for forks, templates, and renames:**
+    - Derive the current repository remote and default branch via `git remote get-url origin` and the active branch name.
+    - Compare against operational links in `README.md`, `AGENTS.md`, and `fallback:` lines inside `Use skill:` blocks.
+    - If they differ, offer a bulk rewrite of operational links to the current repository while preserving existing attribution metadata—`source`, `author`, `author-url`, and `copyright`—on inherited upstream skills. Ask the user if the remote raw base URL cannot be determined.
+
+5. **Graph and routing integrity:**
+    - Verify zero duplicate `metadata.id` values, zero broken local paths or `fallback` URLs, and valid two-sentence resolution notes in every skill that references another skill.
+    - Check for cycles in `Use skill:` references and verify every participating skill includes the cycle-safe resolution rule.
+    - Verify `AGENTS.md`, all `agent-routes/*.md` tables, and `README.md` are complete, accurate, and free of stale entries.
+
+## Execution
+
+Present a concise, grouped summary of all proposed changes and any ambiguities through `ask-first`. Apply edits only after user confirmation, then re-verify frontmatter parsing, UUID uniqueness, reference resolution, and routing consistency.

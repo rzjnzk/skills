@@ -1,11 +1,25 @@
 ---
 name: xai-usage-check
-description: Use when rzjnzk asks about his xAI API spend, token usage, prepaid balance, invoice, or spending limits, or about SuperGrok, Grok app, or Grok Bot quota. Runs `scripts/xai_usage_check.py`, which probes every known usage source over HTTP and prints one report.
+description: >
+    Use when asked about xAI API spend, token usage, prepaid balance,
+    invoice, or spending limits, or about SuperGrok, Grok app, or Grok Bot
+    quota. Runs `scripts/xai_usage_check.py`, which probes every known usage
+    source over HTTP and prints one report.
+compatibility: Requires Python 3, outbound internet access, and `XAI_API_KEY` or `XAI_MANAGEMENT_KEY`.
+metadata:
+    id: 18c8ab32-f7b4-494a-b8e8-80f0eb2e1f6f
+    source: https://github.com/rzjnzk/skills
+    author: Robert Zack Jaidyn Norris-Karr
+    author-url: https://github.com/rzjnzk
+    copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
 ---
 
 # xAI usage check
 
-Run `python3 scripts/xai_usage_check.py` on a machine or bot with internet access, never in a sandboxed code executor without network. Show the user its whole report; do not ask which kind of usage they mean.
+`metadata.id`: `18c8ab32-f7b4-494a-b8e8-80f0eb2e1f6f`
+`compatibility`: Requires Python 3, outbound internet access, and `XAI_API_KEY` or `XAI_MANAGEMENT_KEY`.
+
+Run `python3 scripts/xai_usage_check.py` on a machine or bot with internet access, never in a sandboxed code executor without network. Show the user its whole report; do not ask which kind of usage is meant.
 
 ## Credentials
 
@@ -13,10 +27,10 @@ Set `XAI_API_KEY` for the inference API probes and `XAI_MANAGEMENT_KEY` for team
 
 ## Limits
 
-Real figures exist only for the xAI API team that owns the keys. SuperGrok, the Grok app's consumer quota, and Grok Bot usage have no public API, so the report prints 'Grok app quota: not exposed via API' and 'Grokbot usage: not exposed via API' unless a speculative probe unexpectedly answers.
+Real figures exist only for the xAI API team that owns the keys. SuperGrok, the Grok app consumer quota, and Grok Bot usage have no public API, so the report prints `'Grok app quota: not exposed via API'` and `'Grokbot usage: not exposed via API'` unless a speculative probe unexpectedly answers.
 
 ## Self-update
 
-The script compares each probe with its baked-in `EXPECTED` states. If any differ, it asks once: 'Capabilities changed — edit this skill file, commit, and push? (y/n)'. In a non-interactive run it prints that question instead of blocking. Put the question to the user verbatim and once. On 'y', rerun with `--apply-update`, which rewrites `EXPECTED`, compile-checks the file, and commits and pushes it. On 'n', do nothing. A probe that only lacked a credential or hit a network error does not count as a change.
+The script compares each probe with its baked-in `EXPECTED` states. If any differ, it asks once: `'Capabilities changed — edit this skill file, commit, and push? (y/n)'`. In a non-interactive run it prints that question instead of blocking. Put the question to the user verbatim and once. On `'y'`, rerun with `--apply-update`, which rewrites `EXPECTED`, compile-checks the file, and commits and pushes it. On `'n'`, do nothing. A probe that only lacked a credential or hit a network error does not count as a change.
 
 The header docstring of the script carries the full probe list, which endpoints are documented by xAI, and which are speculative.

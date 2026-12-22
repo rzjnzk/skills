@@ -1,0 +1,103 @@
+# Rewrites operational repository links once when a repository is created from
+# this GitHub template, or on demand via workflow_dispatch after a fork or
+# repository rename. Original skill attribution metadata in YAML frontmatter
+# is preserved untouched. You may safely delete this workflow file afterwards,
+# though it remains dormant on ordinary pushes.
+
+name: Initialise template repository links
+
+on:
+    push:
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    rewrite-links:
+        runs-on: ubuntu-latest
+        if: >-
+            github.event_name == 'workflow_dispatch' ||
+            (
+                github.repository != 'rzjnzk/skills' &&
+                !github.event.repository.is_template &&
+                github.event.before == '0000000000000000000000000000000000000000'
+            )
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Rewrite operational repository links
+              env:
+                  NEW_REPO: ${{ github.repository }}
+                  NEW_BRANCH: ${{ github.ref_name }}
+              run: |
+                  python3 - <<'PY'
+                  import os
+                  import pathlib
+                  import re
+
+                  new_repo = os.environ["NEW_REPO"]
+                  new_branch = os.environ["NEW_BRANCH"]
+
+                  agents_path = pathlib.Path("AGENTS.md")
+                  agents_text = agents_path.read_text(encoding="utf-8") if agents_path.exists() else ""
+
+                  repo_match = re.search(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", agents_text)
+                  branch_match = re.search(r"on branch `([^`]+)`", agents_text)
+
+                  old_repo = repo_match.group(1) if repo_match else "rzjnzk/skills"
+                  old_branch = branch_match.group(1) if branch_match else "master"
+
+                  if old_repo == new_repo and old_branch == new_branch:
+                      raise SystemExit(0)
+
+                  old_raw = f"https://raw.githubusercontent.com/{old_repo}/{old_branch}"
+                  new_raw = f"https://raw.githubusercontent.com/{new_repo}/{new_branch}"
+
+                  readme_path = pathlib.Path("README.md")
+                  if readme_path.exists():
+                      text = readme_path.read_text(encoding="utf-8")
+                      text = text.replace(old_raw, new_raw)
+                      text = text.replace(f"https://github.com/{old_repo}.git", f"https://github.com/{new_repo}.git")
+                      text = text.replace(f"https://github.com/{old_repo}", f"https://github.com/{new_repo}")
+                      text = text.replace(f"npx skills add {old_repo}", f"npx skills add {new_repo}")
+                      text = text.replace(f"gh skill install {old_repo}", f"gh skill install {new_repo}")
+                      readme_path.write_text(text, encoding="utf-8")
+
+                  if agents_path.exists():
+                      text = agents_text.replace(old_raw, new_raw)
+                      text = text.replace(f"https://github.com/{old_repo}", f"https://github.com/{new_repo}")
+                      text = text.replace(f"on branch `{old_branch}`", f"on branch `{new_branch}`")
+                      agents_path.write_text(text, encoding="utf-8")
+
+                  for skill_md in sorted(pathlib.Path("skills").glob("*/SKILL.md")):
+                      raw = skill_md.read_text(encoding="utf-8")
+                      parts = raw.split("---\n", 2)
+                      if len(parts) == 3 and parts[0] == "":
+                          frontmatter = parts[1]
+                          body = parts[2].replace(f"{old_raw}/", f"{new_raw}/")
+                          updated = f"---\n{frontmatter}---\n{body}"
+                          if updated != raw:
+                              skill_md.write_text(updated, encoding="utf-8")
+                  PY
+
+            - name: Commit and push updated links
+              run: |
+                  if git diff --quiet -- README.md AGENTS.md skills/; then
+                      exit 0
+                  fi
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -- README.md AGENTS.md skills/
+                  cat <<'EOF' > /tmp/commitmsg.txt
+                  Update repository links for derived skills repo
+
+                  Rewrite operational links in `README.md`, `AGENTS.md`, and skill
+                  fallback URLs under `skills/` to match this repository and default
+                  branch while preserving upstream attribution metadata.
+
+                  Is-ai-assisted-commit-message: true
+                  EOF
+                  git commit -F /tmp/commitmsg.txt
+                  git push

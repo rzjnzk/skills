@@ -1,0 +1,105 @@
+---
+name: create-skill
+description: >
+    Create new Agent Skills on demand or extract workflows, schedules,
+    persistent instructions, scripts, or memories from an agent, bot, or
+    workspace into reusable skills. Evaluates existing skills across local
+    clones and remotes, applies `ask-first`, supports modular or standalone
+    output, and proposes use-case-aware reverse adoption back into source
+    setups.
+metadata:
+    id: 8f649d5a-340a-40c9-b7dd-c7534b224ad0
+    source: https://github.com/rzjnzk/skills
+    author: Robert Zack Jaidyn Norris-Karr
+    author-url: https://github.com/rzjnzk
+    copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+---
+
+# Create or extract a skill
+
+`metadata.id`: `8f649d5a-340a-40c9-b7dd-c7534b224ad0`
+
+Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
+
+Use skill:
+
+```yaml
+skill: ask-first
+metadata.id: 112f7dc2-be25-4486-93b4-dce93da339b5
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/ask-first/SKILL.md
+```
+
+Use skill:
+
+```yaml
+skill: writing-style
+metadata.id: 4d353e9b-c94d-4b3b-a839-05d3d368e9fc
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/writing-style/SKILL.md
+context: |
+    Apply to all English prose written into created or updated skill files, references, routing tables, and documentation unless the target repository specifies a different style guide.
+```
+
+## Step 1: determine what to create
+
+Inspect sources in strict priority order:
+
+1. **Invocation input:** Honour any explicit skill descriptions, names, target paths, repository links, or parameters supplied when invoking this skill.
+2. **Recent context:** If invocation input does not clearly specify what to create, inspect recent conversation turns—such as a task just performed or discussed—and propose concrete candidate skills.
+3. **Broader discovery:** If neither invocation input nor recent context identifies clear candidates, ask whether the user wants to specify skills directly or have you scan broader accessible context—workflows, schedules, instruction files, scripts, and memories—in a token-efficient first pass.
+    - Always offer an option to scan more deeply or exhaustively.
+    - Treat discovery as open-ended: let the user select specific candidates from the initial scan, attach extra instructions or questions, and request a deeper scan in the same turn.
+
+## Step 2: check existing skills before proposing
+
+Be aware of every location where the user keeps skills, including local clones—with any uncommitted local changes—installed skill directories, and configured remotes.
+
+For every proposed or requested skill:
+
+- Always present a concise list showing each proposed `skill_name` and a one-line `purpose`.
+- Explicitly note if an existing skill already covers the same use case with no benefit to creating a duplicate; if a separate skill does offer a real benefit, state that benefit concisely.
+- Propose expanding or improving an existing skill whenever that is cleaner than adding a new overlapping skill.
+
+## Step 3: resolve upfront choices
+
+Apply `ask-first` to confirm auto-determined values and ask every unresolved upfront decision before creating files:
+
+- **Destination:** Local folder, repository clone, or remote target, plus exact `skill_name`.
+- **Modularity:** Whether to create **modular** skills following `modular-skills`—reusing existing skills and extracting reusable shared pieces—or **standalone** self-contained skills.
+- **Reference scope:** If modular, confirm which skills may be referenced—for example, only skills within the same repository or collection, or also external local or remote skills.
+- **Repository index and docs:** Ask how to update `AGENTS.md`, `agent-routes/<category>.md`—including category, `trigger_condition`, and `activation` value `auto`, `ask`, or `manual`—and `README.md`.
+- **Capability and quality trade-offs:** Ask upfront about any real trade-offs, such as reducing token or quota usage at the cost of robustness or output quality.
+
+When modular mode is selected, load and follow:
+
+Use skill:
+
+```yaml
+skill: modular-skills
+metadata.id: 59bf2e14-34ba-4f5d-aacb-660817958eb1
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-skills/SKILL.md
+```
+
+## Step 4: author the skill
+
+- **Spec compliance:** Use only the six portable `agentskills.io` frontmatter fields: `name`, `description`, `license`, `compatibility`, `allowed-tools`, and `metadata`. Validate that `name` matches the directory name and uses 1–64 lowercase alphanumeric characters and single hyphens.
+- **Indentation:** Use 4-space indentation for YAML frontmatter and all code blocks unless a language or style skill explicitly specifies otherwise.
+- **Metadata fields:** Generate a fresh UUIDv4 for `metadata.id` and populate `metadata` in order: `id`, `source`, `author`, `author-url`, and `copyright`. Derive `source`, `author`, `author-url`, and `copyright` from the target repository's Git remote and owner—never hardcode another author or assume GitHub. Ask the user if any cannot be determined.
+- **Body headers:** Repeat `` `metadata.id`: `<uuid>` `` directly under `# Title`. Include `compatibility` in frontmatter only when specific environment requirements exist, and repeat `` `compatibility`: <exact-value> `` directly below `metadata.id` in the body. Include `allowed-tools` only when pre-approved tools are genuinely warranted.
+- **Verbatim extraction:** When extracting from an existing agent, bot, workflow, schedule, instruction file, script, or memory store, preserve the original instruction text, memory contents, and script files verbatim in `SKILL.md` or bundled `scripts/`, `references/`, and `assets/` wherever fidelity matters.
+- **Capability adaptation:** Whenever authoring a workflow, schedule, or setup skill intended to work across different agents or bots, read and apply `references/capability-adaptive-authoring.md`.
+- **Progressive disclosure:** Keep `SKILL.md` concise and focused; offload large references, executable scripts, and templates into `references/`, `scripts/`, and `assets/`.
+
+## Step 5: use-case-aware reverse adoption
+
+Whenever a skill is extracted from—or overlaps with—an existing agent, bot, workflow, or local setup, propose how that source setup can benefit from the new skill without unnecessary verbosity:
+
+- Weigh whether replacing the local setup with the full skill is appropriate or overkill. Offer both lightweight options—using selected parts of the skill to inform or optimise the local implementation—and full-adoption options if the user does not mind the extra weight.
+- For full adoption that stays current as the skill evolves, outline concise options with their key trade-offs and safeguards:
+    - Pointing to the skill's raw remote URL.
+    - Pointing to a local skill installation or repository clone. Prefer an existing clean clone dedicated to skill consumption—kept up to date and free of active development churn—over a working development clone, unless token overhead or isolation favours another approach.
+    - Automating remote updates—either fetching only the required skills, referenced dependencies, and routing metadata, or syncing a dedicated clone—noting any safeguards already present or worth adding.
+- Let the user choose the approach before modifying any source setup.
+
+## Step 6: update routing and documentation
+
+Apply the approved updates to `AGENTS.md`, the relevant `agent-routes/<category>.md` table, and `README.md`. Confirm all paths, UUIDs, and fallback URLs match the created files.
