@@ -1,0 +1,60 @@
+name: Test skills repository
+
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Validate repository structure, UUIDs, references, copyright, scripts, and template rewrite
+              env:
+                  EVENT_NAME: ${{ github.event_name }}
+                  BEFORE_SHA: ${{ github.event.before }}
+                  BASE_REF: ${{ github.base_ref }}
+              run: python3 .github/scripts/test_skills.py
+
+            - name: Ensure GitHub CLI supports gh skill
+              run: |
+                  if gh skill --help > /dev/null 2>&1; then
+                      gh --version
+                      exit 0
+                  fi
+                  sudo mkdir -p -m 755 /etc/apt/keyrings
+                  curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+                      | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
+                  sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+                  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+                      | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+                  sudo apt-get update
+                  sudo apt-get install -y gh
+                  gh --version
+
+            - name: Lint skills against Agent Skills specification
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh skill publish --dry-run .
+
+            - name: Smoke-test local installation of all skills
+              run: |
+                  install_dir="$(mktemp -d)"
+                  trap 'rm -rf "${install_dir}"' EXIT
+                  gh skill install . --from-local --all --dir "${install_dir}"
+                  for skill_md in skills/*/SKILL.md; do
+                      skill_name="$(basename "$(dirname "${skill_md}")")"
+                      if [ ! -f "${install_dir}/${skill_name}/SKILL.md" ]; then
+                          echo "Missing installed skill: ${skill_name}" >&2
+                          exit 1
+                      fi
+                  done
+                  echo "Installed all skills cleanly into ${install_dir}."
