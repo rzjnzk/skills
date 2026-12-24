@@ -184,7 +184,7 @@ def main():
     current_year = datetime.datetime.now(datetime.timezone.utc).year
     changed_skills = get_changed_skill_dirs(root)
 
-    # 1. Validate GitHub Actions workflow YAML syntax.
+    # 1. Validate GitHub Actions workflow YAML syntax and .agents/skills.json manifest.
     workflows_dir = root / ".github" / "workflows"
     if workflows_dir.exists():
         for wf in sorted(list(workflows_dir.glob("*.yml")) + list(workflows_dir.glob("*.yaml"))):
@@ -194,6 +194,21 @@ def main():
                     errors.append(f"{wf.relative_to(root)}: missing top-level 'jobs' mapping")
             except Exception as exc:
                 errors.append(str(exc))
+
+    skills_manifest = root / ".agents" / "skills.json"
+    if skills_manifest.exists():
+        try:
+            manifest_data = json.loads(skills_manifest.read_text(encoding="utf-8"))
+            entries = manifest_data.get("entries")
+            if not isinstance(entries, list) or not entries:
+                errors.append(".agents/skills.json: 'entries' must be a non-empty list")
+            else:
+                for entry in entries:
+                    entry_path = entry.get("path") if isinstance(entry, dict) else None
+                    if not isinstance(entry_path, str) or not (root / entry_path).is_dir():
+                        errors.append(f".agents/skills.json: entry path '{entry_path}' is not an existing directory")
+        except Exception as exc:
+            errors.append(f".agents/skills.json: invalid JSON: {exc}")
 
     # 2. Parse README skills table (used to cross-check 1-to-1 sync and third-party status).
     readme_skills = {}

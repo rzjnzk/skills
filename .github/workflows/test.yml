@@ -58,3 +58,18 @@ jobs:
                       fi
                   done
                   echo "Installed all skills cleanly into ${install_dir}."
+
+    skill-evaluator:
+        # NVIDIA SkillEvaluator v1.5.0 Tier 1 static quality, portability, and
+        # security scan (no LLM key required). Starts in advisory mode so full
+        # findings can be reviewed before enforcing strict merge gating.
+        uses: NVIDIA/SkillEvaluator/.github/workflows/evaluate-skills.yml@f6b4357ef8d2f0fa13642cccf7db324cb0d4a7d2
+        with:
+            image: ghcr.io/nvidia/skillevaluator-tier1@sha256:5c75c7fbb74be9a5c38648031a15a29c6e7ac8a79234cb8c37edfa1ae580e011
+            paths: skills
+            min-score: 70
+            scan-mode: auto
+            enforcement-mode: advisory
+            incomplete: report
+            security-baselines: false
+            llm: false
