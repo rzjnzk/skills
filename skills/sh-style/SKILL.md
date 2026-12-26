@@ -6,7 +6,7 @@ description: >
     4-space layout, line continuation, comments, naming, error output, and
     `tput` colours.
 metadata:
-    id: 3e830eb1-f4cd-4fb5-81cf-8a4675939a5d
+    id: 36658fff-7e55-423b-b3c7-f864d1d42402
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -15,7 +15,7 @@ metadata:
 
 # Portable POSIX `sh` style
 
-`metadata.id`: `3e830eb1-f4cd-4fb5-81cf-8a4675939a5d`
+`metadata.id`: `36658fff-7e55-423b-b3c7-f864d1d42402`
 
 Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
 
@@ -25,7 +25,7 @@ Use skill:
 
 ```yaml
 skill: writing-style
-metadata.id: 4d353e9b-c94d-4b3b-a839-05d3d368e9fc
+metadata.id: d0f2f2ee-bfb6-46b7-8d0e-91703067dbff
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/writing-style/SKILL.md
 context: |
     Apply to all English comments and documentation written in or alongside the shell script.

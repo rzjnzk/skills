@@ -6,7 +6,7 @@ description: >
     a modular, portable approach built on a strong foundation with a
     platform-agnostic core, OS connectors, a thin CLI, and separate GUIs.
 metadata:
-    id: 78f1a973-e8b8-44c8-b386-e662529bfc81
+    id: 648bc0b5-a882-4d81-9469-c80d127a8e32
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -15,7 +15,7 @@ metadata:
 
 # General approach to software
 
-`metadata.id`: `78f1a973-e8b8-44c8-b386-e662529bfc81`
+`metadata.id`: `648bc0b5-a882-4d81-9469-c80d127a8e32`
 
 Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
 
@@ -57,7 +57,7 @@ Use skill:
 
 ```yaml
 skill: sh-style
-metadata.id: 3e830eb1-f4cd-4fb5-81cf-8a4675939a5d
+metadata.id: 36658fff-7e55-423b-b3c7-f864d1d42402
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/sh-style/SKILL.md
 ```
 
@@ -67,7 +67,7 @@ Use skill:
 
 ```yaml
 skill: writing-style
-metadata.id: 4d353e9b-c94d-4b3b-a839-05d3d368e9fc
+metadata.id: d0f2f2ee-bfb6-46b7-8d0e-91703067dbff
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/writing-style/SKILL.md
 ```
 
@@ -77,6 +77,6 @@ Use skill:
 
 ```yaml
 skill: umbrella-commit
-metadata.id: dd43114f-c2ed-427d-b895-90adc3d81fe1
+metadata.id: d6e70695-d3d1-40cd-a701-ce3826d0e0d6
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/umbrella-commit/SKILL.md
 ```

@@ -2,7 +2,7 @@
 name: minimise-image-generation-degradation
 description: Automatically track generation indices, per-image AI pass counts, canonical source lineage, and transparent background removal across iterative image edits. Use whenever generating, editing, outpainting, or removing backgrounds from images so every output reports its Index and Passes automatically without multi-pass degradation.
 metadata:
-    id: b7d99041-8234-443f-889f-5b8746314aa3
+    id: 137ed534-d82d-46ff-90b2-1f12f45d2eb8
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -11,7 +11,7 @@ metadata:
 
 # minimise-image-generation-degradation
 
-`metadata.id`: `b7d99041-8234-443f-889f-5b8746314aa3`
+`metadata.id`: `137ed534-d82d-46ff-90b2-1f12f45d2eb8`
 
 ## Summary
 

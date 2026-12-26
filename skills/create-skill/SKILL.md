@@ -8,7 +8,7 @@ description: >
     output, and proposes use-case-aware reverse adoption back into source
     setups.
 metadata:
-    id: 8f649d5a-340a-40c9-b7dd-c7534b224ad0
+    id: c359993d-8cb1-4c5b-af29-8d18c682ce5f
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -17,7 +17,7 @@ metadata:
 
 # Create or extract a skill
 
-`metadata.id`: `8f649d5a-340a-40c9-b7dd-c7534b224ad0`
+`metadata.id`: `c359993d-8cb1-4c5b-af29-8d18c682ce5f`
 
 Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
 
@@ -25,7 +25,7 @@ Use skill:
 
 ```yaml
 skill: ask-first
-metadata.id: 112f7dc2-be25-4486-93b4-dce93da339b5
+metadata.id: cfd522a2-d8e8-4d52-a5f4-e9028ca13462
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/ask-first/SKILL.md
 ```
 
@@ -33,7 +33,7 @@ Use skill:
 
 ```yaml
 skill: writing-style
-metadata.id: 4d353e9b-c94d-4b3b-a839-05d3d368e9fc
+metadata.id: d0f2f2ee-bfb6-46b7-8d0e-91703067dbff
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/writing-style/SKILL.md
 context: |
     Apply to all English prose written into created or updated skill files, references, routing tables, and documentation unless the target repository specifies a different style guide.
@@ -75,7 +75,7 @@ Use skill:
 
 ```yaml
 skill: modular-skills
-metadata.id: 59bf2e14-34ba-4f5d-aacb-660817958eb1
+metadata.id: f4b44096-8e23-4c84-bd33-969c7d8a31be
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-skills/SKILL.md
 ```
 
@@ -83,7 +83,7 @@ fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-
 
 - **Spec compliance:** Use only the six portable `agentskills.io` frontmatter fields: `name`, `description`, `license`, `compatibility`, `allowed-tools`, and `metadata`. Validate that `name` matches the directory name and uses 1–64 lowercase alphanumeric characters and single hyphens.
 - **Indentation:** Use 4-space indentation for YAML frontmatter and all code blocks unless a language or style skill explicitly specifies otherwise.
-- **Metadata fields:** Generate a fresh UUIDv4 for `metadata.id` and populate `metadata` in order: `id`, `source`, `author`, `author-url`, and `copyright`. Derive `source`, `author`, `author-url`, and `copyright` from the target repository's Git remote and owner—never hardcode another author or assume GitHub. Ask the user if any cannot be determined.
+- **Metadata fields:** Generate a fresh UUIDv4 for `metadata.id` using a real cryptographic UUID generator—never model-invented hex—and populate `metadata` in order: `id`, `source`, `author`, `author-url`, and `copyright`. Derive `source`, `author`, `author-url`, and `copyright` from the target repository's Git remote and owner—never hardcode another author or assume GitHub. Ask the user if any cannot be determined.
 - **Body headers:** Repeat `` `metadata.id`: `<uuid>` `` directly under `# Title`. Include `compatibility` in frontmatter only when specific environment requirements exist, and repeat `` `compatibility`: <exact-value> `` directly below `metadata.id` in the body. Include `allowed-tools` only when pre-approved tools are genuinely warranted.
 - **Verbatim extraction:** When extracting from an existing agent, bot, workflow, schedule, instruction file, script, or memory store, preserve the original instruction text, memory contents, and script files verbatim in `SKILL.md` or bundled `scripts/`, `references/`, and `assets/` wherever fidelity matters.
 - **Capability adaptation:** Whenever authoring a workflow, schedule, or setup skill intended to work across different agents or bots, read and apply `references/capability-adaptive-authoring.md`.
@@ -102,4 +102,4 @@ Whenever a skill is extracted from—or overlaps with—an existing agent, bot, 
 
 ## Step 6: update routing and documentation
 
-Apply the approved updates to `AGENTS.md`, the relevant `.agents/routes/<category>.md` table, and `README.md`. Confirm all paths, UUIDs, and fallback URLs match the created files.
+Apply the approved updates to `AGENTS.md`, the relevant `.agents/routes/<category>.md` table, and `README.md`. Verify programmatically that all paths, UUIDs, and fallback URLs match across every updated file.

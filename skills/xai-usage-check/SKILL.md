@@ -7,7 +7,7 @@ description: >
     source over HTTP and prints one report.
 compatibility: Requires Python 3, outbound internet access, and `XAI_API_KEY` or `XAI_MANAGEMENT_KEY`.
 metadata:
-    id: 18c8ab32-f7b4-494a-b8e8-80f0eb2e1f6f
+    id: f46dae07-9961-4c56-bd8d-b2a802cddf7d
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -16,7 +16,7 @@ metadata:
 
 # xAI usage check
 
-`metadata.id`: `18c8ab32-f7b4-494a-b8e8-80f0eb2e1f6f`
+`metadata.id`: `f46dae07-9961-4c56-bd8d-b2a802cddf7d`
 `compatibility`: Requires Python 3, outbound internet access, and `XAI_API_KEY` or `XAI_MANAGEMENT_KEY`.
 
 Run `python3 scripts/xai_usage_check.py` on a machine or bot with internet access, never in a sandboxed code executor without network. Show the user its whole report; do not ask which kind of usage is meant.

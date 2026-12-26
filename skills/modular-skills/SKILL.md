@@ -8,7 +8,7 @@ description: >
     specification; consult when explicitly requested or referenced by another
     skill.
 metadata:
-    id: 59bf2e14-34ba-4f5d-aacb-660817958eb1
+    id: f4b44096-8e23-4c84-bd33-969c7d8a31be
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -17,7 +17,7 @@ metadata:
 
 # Modular skills specification
 
-`metadata.id`: `59bf2e14-34ba-4f5d-aacb-660817958eb1`
+`metadata.id`: `f4b44096-8e23-4c84-bd33-969c7d8a31be`
 
 This skill is a pure architectural specification. By itself, it does not instruct an agent to create, edit, or delete files; any action must come from the user's prompt or from an invoking skill.
 
@@ -48,6 +48,8 @@ metadata:
 ---
 ```
 
+- Always generate new UUIDv4 values with a real cryptographic generator—such as `/proc/sys/kernel/random/uuid`, `uuidgen`, `python3 -c 'import uuid; print(uuid.uuid4())'`, or `node -e 'console.log(crypto.randomUUID())'`—never invent or hallucinate UUID strings in model output.
+- Whenever placing an existing UUID across multiple files to link an identity—frontmatter, body headers, `.agents/routes/*.md`, and `Use skill:` blocks—verify programmatically that every linked copy matches identically and every distinct skill has a unique UUID.
 - Order `metadata` keys as `id`, `source`, `author`, `author-url`, and `copyright`.
 - Repeat `` `metadata.id`: `<uuid>` `` on the first line directly under `# Title` in the Markdown body so agents that strip YAML frontmatter can still verify the skill's identity.
 - Include `compatibility` only when a skill has specific environment requirements; whenever present in frontmatter, repeat `` `compatibility`: <exact-value> `` directly below the `metadata.id` body line.

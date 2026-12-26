@@ -10,7 +10,7 @@ compatibility: >
     Requires access to a local checkout of the skills repository or outbound
     network access to fetch the remote `AGENTS.md` routing index.
 metadata:
-    id: 6bd67f8b-4ab5-45e7-994c-0cd0e4c49f6d
+    id: 3a4d047b-3d1f-4925-8514-caccedd2ec17
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -19,7 +19,7 @@ metadata:
 
 # Load and apply the skills index
 
-`metadata.id`: `6bd67f8b-4ab5-45e7-994c-0cd0e4c49f6d`
+`metadata.id`: `3a4d047b-3d1f-4925-8514-caccedd2ec17`
 `compatibility`: Requires access to a local checkout of the skills repository or outbound network access to fetch the remote `AGENTS.md` routing index.
 
 Consult the skills repository routing index so that every skill relevant to the current task is discovered and applied without wasting tokens on unrelated skills.

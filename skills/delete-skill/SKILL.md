@@ -8,7 +8,7 @@ description: >
     before deleting files.
 compatibility: Requires read and write access to the target skills repository or collection.
 metadata:
-    id: 86050d30-554c-42d3-90ed-108b9e57b941
+    id: 63bac592-cf14-48b2-af92-8b03d29f08f8
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -17,7 +17,7 @@ metadata:
 
 # Delete one or more skills safely
 
-`metadata.id`: `86050d30-554c-42d3-90ed-108b9e57b941`
+`metadata.id`: `63bac592-cf14-48b2-af92-8b03d29f08f8`
 `compatibility`: Requires read and write access to the target skills repository or collection.
 
 Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
@@ -26,7 +26,7 @@ Use skill:
 
 ```yaml
 skill: ask-first
-metadata.id: 112f7dc2-be25-4486-93b4-dce93da339b5
+metadata.id: cfd522a2-d8e8-4d52-a5f4-e9028ca13462
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/ask-first/SKILL.md
 ```
 
@@ -34,7 +34,7 @@ Use skill:
 
 ```yaml
 skill: modular-skills
-metadata.id: 59bf2e14-34ba-4f5d-aacb-660817958eb1
+metadata.id: f4b44096-8e23-4c84-bd33-969c7d8a31be
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-skills/SKILL.md
 ```
 

@@ -7,7 +7,7 @@ description: >
     to completion, and defers any unforeseen mid-task questions to minimal
     stop-points.
 metadata:
-    id: 112f7dc2-be25-4486-93b4-dce93da339b5
+    id: cfd522a2-d8e8-4d52-a5f4-e9028ca13462
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -16,7 +16,7 @@ metadata:
 
 # Ask first for hands-free autonomous work
 
-`metadata.id`: `112f7dc2-be25-4486-93b4-dce93da339b5`
+`metadata.id`: `cfd522a2-d8e8-4d52-a5f4-e9028ca13462`
 
 Plan thoroughly before acting so that all relevant questions are answered upfront and autonomous execution can run uninterrupted to completion. Deferring unexpected questions to stop-points is strictly a fallback for unforeseen gaps that arise after planning.
 
@@ -28,10 +28,12 @@ Classify every decision needed to perform the task accurately:
 
 1. **Auto-determined answers—near-certain:**
     - Determine an answer automatically only when explicit, definitive evidence exists in the invocation prompt, standing instructions, or verified prior context. Never auto-answer based on guesswork or unverified assumptions.
-    - Treat clear, definitive instructions from the user—including conditional instructions such as 'do X if Y' once condition Y is verified true, and later user instructions that override earlier ones—as decided. Do not ask redundant confirmation questions for decisions the user has already made unambiguously.
+    - Treat clear, definitive instructions from the user—including later instructions that override earlier ones—as decided, and do not ask redundant confirmations for unambiguous choices.
+    - Treat conditional approvals—involving one or more conditions and actions—as confirmed only when every condition is clearly satisfied with negligible risk of misinterpretation, user mistake, or unintended harm. Protect the user when a premise looks mistaken or incomplete, and never rely on conditional approval for large irreversible or destructive actions, or unverified public disclosure, unless the user's wording shows clear understanding of the scope and consequences; ask directly whenever doubt remains.
+    - Match verification effort to impact: avoid excessive checks for trivial, easily reversible edits—such as rewording a comment or a reversible rename—while checking thoroughly before destructive, irreversible, public-visibility, or costly-to-reverse work.
     - Always optimise token and quota efficiency automatically wherever doing so does not harm robustness, effectiveness, or output quality.
     - Display auto-determined questions and their determined answers upfront whenever presenting a question batch or pausing for confirmation.
-    - If every required decision is explicitly settled in the current prompt with no remaining uncertainty, proceed directly to execution without an extra confirmation pause—**unless** key answers were inferred from standing defaults or prior context rather than stated explicitly, or the action is destructive, irreversible, privacy-sensitive, or expensive in usage to reverse if misunderstood, in which case present the determined answers and wait for confirmation first.
+    - If every required decision is explicitly settled in the current prompt with no remaining uncertainty, proceed directly to execution without an extra confirmation pause—**unless** key answers were inferred from standing defaults or prior context rather than stated explicitly, or the action carries irreversible, destructive, public-disclosure, or costly-to-reverse risk, in which case present the determined answers and wait for confirmation first.
 
 2. **Likely answers—probable but not certain:**
     - When context strongly suggests an answer without making it certain, frame it as a direct confirmation question—for example, 'Do you want ...?'.

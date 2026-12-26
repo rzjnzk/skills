@@ -14,7 +14,7 @@ Open only the route files whose `open_when` condition matches the current task s
 | `workflow-and-interaction` | `.agents/routes/workflow-and-interaction.md` | Starting a multi-step autonomous task with unresolved choices or trade-offs, or toggling terse chat reply modes |
 | `skill-management` | `.agents/routes/skill-management.md` | Creating, extracting, auditing, modularising, renaming, deleting, or explicitly loading skills |
 | `tools-and-usage` | `.agents/routes/tools-and-usage.md` | Checking xAI API spend, token usage, prepaid balance, invoices, limits, or Grok quotas |
-| `media-and-generation` | `.agents/routes/media-and-generation.md` | Generating, editing, outpainting, or removing backgrounds from images |
+| `media-and-generation` | `.agents/routes/media-and-generation.md` | Generating or editing media, such as generating, editing, outpainting, or removing backgrounds from images |
 
 ## Activation and overrides
 

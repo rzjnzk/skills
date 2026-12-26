@@ -1630,6 +1630,12 @@ do
                     _canon="$(_tsv_get "${_id_to_name_tsv}" "${_ub_id}")"
                 then
                     if
+                        test "${_ub_id}" = "${_sid}"
+                    then
+                        _add_error "${_ub_label}: skill '${_folder}' references its own metadata.id '${_sid}'"
+                    fi
+
+                    if
                         test "${_ub_skill}" != "${_canon}"
                     then
                         _add_error "${_ub_label}: skill name mismatch for id '${_ub_id}': referenced '${_ub_skill}' != canonical '${_canon}'"

@@ -10,7 +10,7 @@ description: >
     to write a commit, commit changes, or on `/commit` or `/umbrella-commit`.
 compatibility: Requires `git` and a shell environment to stage and commit changes.
 metadata:
-    id: dd43114f-c2ed-427d-b895-90adc3d81fe1
+    id: d6e70695-d3d1-40cd-a701-ce3826d0e0d6
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -19,7 +19,7 @@ metadata:
 
 # Umbrella commit writer
 
-`metadata.id`: `dd43114f-c2ed-427d-b895-90adc3d81fe1`
+`metadata.id`: `d6e70695-d3d1-40cd-a701-ce3826d0e0d6`
 `compatibility`: Requires `git` and a shell environment to stage and commit changes.
 
 Write commit messages that read like repository history, not chat. The whole message—subject and body—is in **imperative mood**. The subject is a single umbrella description that encapsulates absolutely all changes in the diff. The body is composed of blank-line-separated paragraphs where each paragraph covers exactly one individual change or one area of change, so the message gives a concise high-level view of every change in the commit with no blind spots. Stage, write, and commit without using `git commit -m`.

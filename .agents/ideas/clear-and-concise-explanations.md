@@ -16,6 +16,8 @@ Create a reusable Agent Skill—calibrated especially for chat models that strug
 - **Plain-English grounding for unfamiliar terms:** Whenever introducing a tool, framework, standard, file format, or technical shorthand for the first time, include one brief plain-English clause explaining what it is and what role it plays—never unexplained jargon, and never a lecture.
 - **No lazy backward cross-references:** Never force the user to scroll upwards to decode pointers such as 'the two filenames above', 'as mentioned earlier', or 'item 3 above'. Organise responses so every decision and its concrete details live together, or restate exact filenames, paths, and option names inline where action is requested.
 - **Structured, scannable layout:** Use clear headings, bold lead-ins, short bullet points, inline backticks for paths and identifiers, and priority ordering with the highest-impact items first. Cut conversational filler, throat-clearing, and repetition.
+- **One actionable point per bullet:** Never pack multiple decisions, questions, or distinct items into one bullet point so the user can reply concisely by number without quoting sub-parts.
+- **No redundant state recaps:** Report only requested answers and new actions taken unless the user explicitly asks for a recap of prior state.
 - **Disciplined length control:** Measure conciseness by information density per sentence rather than by stripping out essential operational details.
 
 ## Open Design Questions

@@ -5,7 +5,7 @@ description: >
     README, documentation, code comments, commit messages, or Anki card
     fields. Not for chat replies.
 metadata:
-    id: 4d353e9b-c94d-4b3b-a839-05d3d368e9fc
+    id: d0f2f2ee-bfb6-46b7-8d0e-91703067dbff
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -14,7 +14,7 @@ metadata:
 
 # Formal English writing style
 
-`metadata.id`: `4d353e9b-c94d-4b3b-a839-05d3d368e9fc`
+`metadata.id`: `d0f2f2ee-bfb6-46b7-8d0e-91703067dbff`
 
 Write refined, specific, and concise formal Australian English, in the manner of an academic editor rather than a loose modern style guide. Chat prompts may be informal; never imitate them in written files.
 

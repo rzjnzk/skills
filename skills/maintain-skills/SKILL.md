@@ -11,7 +11,7 @@ compatibility: >
     Requires read and write access to the target skills collection; optional
     `git` access to inspect remotes and per-skill modification years.
 metadata:
-    id: 8ddbf255-900c-4399-8852-4d9609f31da9
+    id: f1379aaa-a89a-4a9c-9d53-c62b39244695
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
@@ -20,7 +20,7 @@ metadata:
 
 # Maintain and modularise a skills collection
 
-`metadata.id`: `8ddbf255-900c-4399-8852-4d9609f31da9`
+`metadata.id`: `f1379aaa-a89a-4a9c-9d53-c62b39244695`
 `compatibility`: Requires read and write access to the target skills collection; optional `git` access to inspect remotes and per-skill modification years.
 
 Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
@@ -29,7 +29,7 @@ Use skill:
 
 ```yaml
 skill: ask-first
-metadata.id: 112f7dc2-be25-4486-93b4-dce93da339b5
+metadata.id: cfd522a2-d8e8-4d52-a5f4-e9028ca13462
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/ask-first/SKILL.md
 ```
 
@@ -37,7 +37,7 @@ Use skill:
 
 ```yaml
 skill: modular-skills
-metadata.id: 59bf2e14-34ba-4f5d-aacb-660817958eb1
+metadata.id: f4b44096-8e23-4c84-bd33-969c7d8a31be
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-skills/SKILL.md
 ```
 
@@ -45,7 +45,7 @@ Use skill:
 
 ```yaml
 skill: writing-style
-metadata.id: 4d353e9b-c94d-4b3b-a839-05d3d368e9fc
+metadata.id: d0f2f2ee-bfb6-46b7-8d0e-91703067dbff
 fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/writing-style/SKILL.md
 context: |
     Apply to all English prose written or revised during maintenance unless the target repository specifies a different style guide.
@@ -61,7 +61,7 @@ context: |
 Inspect the collection thoroughly before proposing edits:
 
 1. **Identities and frontmatter housekeeping:**
-    - Confirm every original skill—whether altered or unaltered, referenced or unreferenced—has a unique UUIDv4 in `metadata.id` and an identical `` `metadata.id`: `<uuid>` `` line directly below `# Title`.
+    - Confirm every original skill—whether altered or unaltered, referenced or unreferenced—has a unique UUIDv4 in `metadata.id` and an identical `` `metadata.id`: `<uuid>` `` line directly below `# Title`. Generate any missing UUIDv4 with a real cryptographic generator—never model-invented hex.
     - Enforce 4-space YAML frontmatter and code-block indentation unless a skill's language style specifies otherwise.
     - Enforce portable `agentskills.io` frontmatter fields only, with `metadata` ordered as `id`, `source`, `author`, `author-url`, and `copyright`.
     - Check `compatibility` against actual skill behaviour: include it in both frontmatter and body only when specific environment requirements exist, and remove stale entries.
@@ -88,4 +88,4 @@ Inspect the collection thoroughly before proposing edits:
 
 ## Execution
 
-Present a concise, grouped summary of all proposed changes and any ambiguities through `ask-first`. Apply edits only after user confirmation, then re-verify frontmatter parsing, UUID uniqueness, reference resolution, and routing consistency.
+Present a concise, grouped summary of all proposed changes and any ambiguities through `ask-first`. Apply edits only after user confirmation, then verify programmatically that frontmatter parsing, UUID uniqueness and cross-file equality, reference resolution, and routing consistency all pass.
