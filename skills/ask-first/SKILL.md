@@ -57,7 +57,7 @@ Classify every decision needed to perform the task accurately:
 
 ### Presenting questions
 
-- Follow `be-concise` for all-numeric nested numbering, one point per item, and crisp self-contained wording.
+- Follow `be-concise` for visually nested all-numeric lists, one point per item, and crisp self-contained wording.
 - Order questions by impact: place high-weight architectural and directional decisions first, and minor, easily adjusted details last.
 - State concrete options, trade-offs, and a clear recommendation where helpful.
 
