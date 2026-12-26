@@ -6,8 +6,7 @@ Whenever an implemented skill or an idea file changes, review this index and upd
 
 | File | Kind | Summary | Related skills or ideas |
 |---|---|---|---|
-| [`clear-and-concise-explanations.md`](clear-and-concise-explanations.md) | New skill | Enforce self-contained, plain-English, scannable chat replies without vague shorthand or walls of text | `ask-first`, `writing-style` |
-| [`ask-first-gui-vs-chat-questions.md`](ask-first-gui-vs-chat-questions.md) | Alteration | Define when `ask-first` should prefer numbered chat prompts versus non-blocking GUI question popups | `ask-first`, `clear-and-concise-explanations.md` |
+| [`ask-first-gui-vs-chat-questions.md`](ask-first-gui-vs-chat-questions.md) | Alteration | Define when `ask-first` should prefer numbered chat prompts versus non-blocking GUI question popups | `ask-first`, `be-concise` |
 | [`agentsignore.md`](agentsignore.md) | New skill | Gitignore-style `.agentsignore` path access guards with all-caps `YES`/`ALLOW` overrides—evaluate OS and agent-native controls first | `ask-first`, `create-skill` |
 | [`update-skill.md`](update-skill.md) | New skill or mode | Guided workflow for reviewing and updating an existing skill cleanly—deciding standalone skill versus `maintain-skills` mode | `maintain-skills`, `create-skill`, `rename-skill`, `modular-skills` |
 | [`comment-style.md`](comment-style.md) | New skill | Modular code-commenting rules—imperative mood, `# BEGIN`/`# END` sections, `TODO:`/`FIXME:` markers—for reuse via `modular-skills` | `writing-style`, `sh-style`, `modular-skills` |

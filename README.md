@@ -85,6 +85,7 @@ For managed installations that copy individual skill folders without cloning roo
 | `general-approach` | Original | Modular, portable software architecture with a core library, OS connectors, thin CLI, and separate GUIs |
 | `umbrella-commit` | Original | Imperative repository-history commit writer with a 50-character umbrella subject and 74-character paragraphs |
 | `ask-first` | Original | Upfront planning and question batching for hands-free autonomous runs with deferred stop-points |
+| `be-concise` | Original | Keep chat replies self-contained, plain-English, numerically nested, and high-density |
 | `modular-skills` | Original | Pure architectural specification for modular, UUID-identified, composable skills |
 | `create-skill` | Original | Create new skills on demand or extract workflows, schedules, and instructions into skills |
 | `maintain-skills` | Original | Audit, modularise, deduplicate, sync operational URLs, and maintain skill frontmatter and routing |

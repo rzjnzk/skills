@@ -18,6 +18,18 @@ metadata:
 
 `metadata.id`: `cfd522a2-d8e8-4d52-a5f4-e9028ca13462`
 
+Resolve referenced skills locally first—checking installed skills, then sibling `skills/<name>/SKILL.md`—and confirm `metadata.id` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded `metadata.id` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference.
+
+Use skill:
+
+```yaml
+skill: be-concise
+metadata.id: 7c525afd-18bc-4a1e-be35-0c50e8e86ac4
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/be-concise/SKILL.md
+context: |
+    Apply when presenting auto-determined answers, upfront question batches, and deferred stop-point prompts.
+```
+
 Plan thoroughly before acting so that all relevant questions are answered upfront and autonomous execution can run uninterrupted to completion. Deferring unexpected questions to stop-points is strictly a fallback for unforeseen gaps that arise after planning.
 
 ## Phase 1: upfront planning and questions
@@ -45,9 +57,9 @@ Classify every decision needed to perform the task accurately:
 
 ### Presenting questions
 
-- Number every question clearly so the user can answer concisely by number.
+- Follow `be-concise` for all-numeric nested numbering, one point per item, and crisp self-contained wording.
 - Order questions by impact: place high-weight architectural and directional decisions first, and minor, easily adjusted details last.
-- Keep wording concise and direct; state concrete options, trade-offs, and a clear recommendation where helpful without bloated prose.
+- State concrete options, trade-offs, and a clear recommendation where helpful.
 
 ## Phase 2: autonomous execution and deferred stop-point fallback
 

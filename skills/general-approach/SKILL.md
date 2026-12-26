@@ -42,6 +42,8 @@ Write software once, keep it modular and portable, and build it on a foundation 
 - Give the core a thin command-line interface, so that the same library serves the command line, each GUI, another program, or a dependent application.
 - Keep dependencies minimal, so that the result stays small, self-contained, and easy to embed or reuse.
 - Keep installation, packaging, and integration code outside the core, so that changing how the software is installed or integrated does not touch its logic.
+- Prefer the term `utils` over `helpers` when naming shared utility modules, directories, and concepts.
+- Avoid monolithic, multi-purpose catch-all utility files. Give each utility its own focused file with a self-explanatory filename that states what it does, grouping functions into one file only when they are tightly coupled around a single responsibility.
 
 ## Milestones
 

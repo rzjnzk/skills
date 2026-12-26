@@ -61,7 +61,7 @@ context: |
 Inspect the collection thoroughly before proposing edits:
 
 1. **Identities and frontmatter housekeeping:**
-    - Confirm every original skill—whether altered or unaltered, referenced or unreferenced—has a unique UUIDv4 in `metadata.id` and an identical `` `metadata.id`: `<uuid>` `` line directly below `# Title`. Generate any missing UUIDv4 with a real cryptographic generator—never model-invented hex.
+    - Confirm every original skill—whether altered or unaltered, referenced or unreferenced—has a unique UUIDv4 in `metadata.id` and an identical `` `metadata.id`: `<uuid>` `` line directly below `# Title`.
     - Enforce 4-space YAML frontmatter and code-block indentation unless a skill's language style specifies otherwise.
     - Enforce portable `agentskills.io` frontmatter fields only, with `metadata` ordered as `id`, `source`, `author`, `author-url`, and `copyright`.
     - Check `compatibility` against actual skill behaviour: include it in both frontmatter and body only when specific environment requirements exist, and remove stale entries.

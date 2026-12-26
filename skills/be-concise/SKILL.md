@@ -1,0 +1,30 @@
+---
+name: be-concise
+description: >
+    Keep chat replies self-contained, plain-English, strictly numbered, and
+    high-density without vague shorthand or walls of text. Use whenever
+    explaining proposals, reporting completed actions, or asking questions in
+    chat. Applies to chat replies only, not written repository files.
+metadata:
+    id: 7c525afd-18bc-4a1e-be35-0c50e8e86ac4
+    source: https://github.com/rzjnzk/skills
+    author: Robert Zack Jaidyn Norris-Karr
+    author-url: https://github.com/rzjnzk
+    copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+---
+
+# Be concise and clear in chat
+
+`metadata.id`: `7c525afd-18bc-4a1e-be35-0c50e8e86ac4`
+
+Deliver high-density, self-contained chat replies that are immediately actionable without vague shorthand or sprawling walls of text. Apply this skill to chat replies only; use `writing-style` for English prose written into files and artefacts.
+
+## Core rules
+
+- **Self-contained clarity on first pass:** When proposing a design, workflow, option, or architectural change, state the concrete mechanism, what changes in practice, and the main trade-off in one to three crisp sentences so the user can decide immediately without follow-up clarification rounds.
+- **Plain-English grounding:** When introducing an unfamiliar tool, framework, standard, file format, or technical term for the first time, add one brief plain-English clause explaining what it is and what role it plays—never unexplained jargon, and never a lecture.
+- **No lazy backward references:** Never force the user to scroll upwards to decode pointers such as 'the two filenames above', 'as mentioned earlier', or 'item 3 above'. Place every decision alongside its concrete details, or restate exact filenames, paths, and option names inline where action is requested.
+- **All-numeric nested numbering:** Number structured items and sub-items using all-numeric nested numbering such as `1.`, `1.1.`, `1.2.`, and `2.`—never letters and never unnumbered sub-bullets beneath numbered items—so the user can reference any item or relationship directly by number.
+- **One point per item:** Never pack multiple decisions, questions, or distinct facts into a single numbered item, so the user can answer by number without quoting sub-parts.
+- **No redundant state recaps:** Report only requested answers and new actions taken unless the user explicitly asks for a recap of prior state.
+- **Density over raw length:** Measure conciseness by information density per sentence rather than by stripping essential operational details. Cut conversational filler, throat-clearing, and repetition; keep bold lead-ins, inline backticks for paths and identifiers, and highest-impact items first.

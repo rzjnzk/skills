@@ -1,4 +1,4 @@
-# Media and generation routes
+# Media generation routes
 
 | skill_name | metadata.id | relative_path | purpose | trigger_condition | activation |
 |---|---|---|---|---|---|
