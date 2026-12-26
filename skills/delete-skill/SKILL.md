@@ -1,11 +1,15 @@
 ---
 name: delete-skill
 description: >
-    Safely delete one or more skills from a repository or collection. Audits
-    external `modular-skills` references, suppresses internal-only warnings
-    within multi-skill deletions, presents every exact file deletion, line
-    removal, and potential repercussion upfront, and removes references cleanly
-    before deleting files.
+    When: User asks to delete or remove one or more skills from a skills
+    repository. Activation auto: load and apply the skill automatically whenever
+    `trigger_condition` matches. Purpose: Audit dependencies, present exact
+    removal plans and repercussions upfront, and safely delete skills. Safely
+    delete one or more skills from a repository or collection; audits external
+    `modular-skills` references, suppresses internal-only warnings within
+    multi-skill deletions, presents every exact file deletion, line removal, and
+    potential repercussion upfront, and removes references cleanly before
+    deleting files
 compatibility: Requires read and write access to the target skills repository or collection.
 metadata:
     id: 63bac592-cf14-48b2-af92-8b03d29f08f8
@@ -13,6 +17,18 @@ metadata:
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: skill-management
+    route-order: 6
+    purpose: >-
+        Audit dependencies, present exact removal plans and repercussions upfront,
+        and safely delete skills. Safely delete one or more skills from a repository
+        or collection; audits external `modular-skills` references, suppresses
+        internal-only warnings within multi-skill deletions, presents every exact
+        file deletion, line removal, and potential repercussion upfront, and removes
+        references cleanly before deleting files
+    trigger: >-
+        User asks to delete or remove one or more skills from a skills repository
+    activation: auto
 ---
 
 # Delete one or more skills safely
@@ -52,11 +68,12 @@ fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-
 3. **Present exact planned actions and repercussions upfront:**
     - Before deleting or editing anything, present a complete, explicit plan via `ask-first` listing:
         - Every exact directory and file that will be deleted.
-        - Every exact line or block that will be removed or edited in `AGENTS.md`, `.agents/routes/*.md`, `README.md`, and any other files.
+        - Every exact line or block that will be removed or edited in `AGENTS.md`, `README.md`, and any other files, noting that rows in the generated `.agents/routes/*.md` tables disappear when `script/sync-descriptions` runs after the skill directories are deleted.
         - Every potential repercussion—including external skills whose `Use skill:` dependency will break, any `.agents/routes/<category>.md` file that would become empty and whether to remove its route from `AGENTS.md`, and any broken README or workflow examples.
     - Ask the user how to handle any repercussions and wait for explicit approval before making changes.
 
 4. **Execute in safe order and verify:**
-    - First remove or update all approved references across `AGENTS.md`, `.agents/routes/*.md`, `README.md`, and any other affected files.
+    - First remove or update all approved references across `AGENTS.md`, `README.md`, and any other affected files.
     - Next delete the target skill directories—using `git rm -r` inside a Git repository.
-    - Run a final search by name and `metadata.id` to verify no unintended dangling references remain.
+    - In this repository, run `sh script/sync-descriptions` to remove the deleted skills' rows from the generated `.agents/routes/*.md` tables and any route file that becomes empty; never edit those tables by hand. If a route file is removed, remove its category row from `AGENTS.md` as approved.
+    - Run `sh script/sync-descriptions --check`, then run a final search by name and `metadata.id` to verify no unintended dangling references remain.

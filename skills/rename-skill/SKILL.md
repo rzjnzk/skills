@@ -1,10 +1,14 @@
 ---
 name: rename-skill
 description: >
-    Rename a skill directory and frontmatter `name` while preserving its
-    immutable `metadata.id`, and safely update every exact reference across
-    `AGENTS.md`, `.agents/routes/`, `README.md`, `modular-skills` `Use skill:`
-    blocks, and other files without corrupting coincidental substring matches.
+    When: User asks to rename a skill and update references across a skills
+    repository. Activation auto: load and apply the skill automatically whenever
+    `trigger_condition` matches. Purpose: Safely rename a skill while preserving
+    `metadata.id` and updating every exact reference. Rename a skill directory
+    and frontmatter `name` while preserving its immutable `metadata.id`, and
+    safely update every exact reference across `AGENTS.md`, `.agents/routes/`,
+    `README.md`, `modular-skills` `Use skill:` blocks, and other files without
+    corrupting coincidental substring matches
 compatibility: Requires read and write access to the target skills repository or collection.
 metadata:
     id: 98bc9d6e-1d4b-44cf-9fc4-2b6a8faf25dd
@@ -12,6 +16,18 @@ metadata:
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: skill-management
+    route-order: 5
+    purpose: >-
+        Safely rename a skill while preserving `metadata.id` and updating every
+        exact reference. Rename a skill directory and frontmatter `name` while
+        preserving its immutable `metadata.id`, and safely update every exact
+        reference across `AGENTS.md`, `.agents/routes/`, `README.md`,
+        `modular-skills` `Use skill:` blocks, and other files without corrupting
+        coincidental substring matches
+    trigger: >-
+        User asks to rename a skill and update references across a skills repository
+    activation: auto
 ---
 
 # Rename a skill safely
@@ -58,7 +74,7 @@ context: |
     - Run targeted, token-bounded searches—such as `rg` with strict non-identifier boundaries around the old name, plus a search for the skill's `metadata.id`—rather than reading unrelated files into context.
     - Enumerate every location referencing the skill:
         - The skill directory and its `SKILL.md` frontmatter `name:`.
-        - `AGENTS.md` and `.agents/routes/*.md`—both `skill_name` and `relative_path`.
+        - `AGENTS.md`, and the generated `.agents/routes/*.md` tables—both `skill_name` and `relative_path`, which `script/sync-descriptions` regenerates from the renamed folder.
         - `README.md`—the human-readable skills table and any installation examples.
         - All `Use skill:` YAML blocks—both `skill:` and the `fallback:` raw URL path, verified against `metadata.id`.
         - Any remaining backtick references, scripts, workflows, or relative paths across the repository.
@@ -72,4 +88,5 @@ context: |
     - Move `skills/<old-name>` to `skills/<new-name>`—using `git mv` inside a Git repository.
     - Update `name:` in `skills/<new-name>/SKILL.md` while keeping `metadata.id` completely unchanged.
     - Update all confirmed references cleanly.
+    - In this repository, run `sh script/sync-descriptions` to regenerate the `.agents/routes/*.md` tables with the new name and path, then run `sh script/sync-descriptions --check`; never edit those tables by hand.
     - Run a final token-bounded search for `<old-name>` to confirm no stale references remain and verify that all updated relative paths exist.

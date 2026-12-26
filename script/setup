@@ -1,0 +1,115 @@
+#!/bin/sh
+#
+# NAME
+#     setup - configure this clone to use the tracked Git hooks
+#
+# SYNOPSIS
+#     sh script/setup
+#     sh script/setup --help
+#
+# DESCRIPTION
+#     Sets `core.hooksPath` to `.githooks` in the current clone so the tracked
+#     `.githooks/pre-commit` hook regenerates skill descriptions and route
+#     tables before every commit. Run it once after cloning, before any edit.
+#     Running it again is safe: it only rewrites the setting when it differs.
+#
+# OPTIONS
+#     -h, --help
+#         Print this help text.
+#
+# DEPENDENCIES
+#     - POSIX-compliant shell.
+#     - `git`.
+#
+# AUTHORS
+#     Robert Zack Jaidyn Norris-Karr
+
+set -e
+
+_indent="    "
+
+_t_reset="$(tput sgr0 2> /dev/null || :)"
+_t_f_red="$(tput setaf 1 2> /dev/null || :)"
+_t_f_green="$(tput setaf 2 2> /dev/null || :)"
+
+_error()
+{
+    printf "%s\n" "${_t_f_red}Error:${_t_reset} ${1}" 1>&2
+}
+
+if
+    test "${#}" -eq 1
+then
+    if
+        test "${1}" = "--help" \
+        || test "${1}" = "-h" \
+        || test "${1}" = "help"
+    then
+        sed -n "
+            3,\$ {
+                /^[^#]/q;
+                s/^# //;
+                p;
+            }
+        " "${0}"
+
+        exit 0
+    fi
+fi
+
+if
+    test "${#}" -gt 0
+then
+    _error "Unknown argument \`${1}\`."
+
+    exit 2
+fi
+
+_script_dir="$(cd -- "$(dirname -- "${0}")" && pwd)"
+_root="$(cd -- "${_script_dir}/.." && pwd)"
+
+if
+    ! command -v git > /dev/null 2>&1
+then
+    _error "\`git\` is not installed."
+
+    exit 1
+fi
+
+if
+    ! git -C "${_root}" rev-parse --is-inside-work-tree > /dev/null 2>&1
+then
+    _error "\`${_root}\` is not inside a Git work tree."
+
+    exit 1
+fi
+
+if
+    ! test -f "${_root}/.githooks/pre-commit"
+then
+    _error "\`${_root}/.githooks/pre-commit\` is missing."
+
+    exit 1
+fi
+
+chmod +x "${_root}/.githooks/pre-commit" 2> /dev/null || :
+
+_current="$(git -C "${_root}" config --get core.hooksPath 2> /dev/null || :)"
+
+if
+    test "${_current}" = ".githooks"
+then
+    printf "%s\n" "${_t_f_green}Already configured:${_t_reset} \`core.hooksPath\` is \`.githooks\`."
+
+    exit 0
+fi
+
+if
+    test -n "${_current}"
+then
+    printf "%s\n" "Replacing \`core.hooksPath\` value \`${_current}\` with \`.githooks\`."
+fi
+
+git -C "${_root}" config core.hooksPath .githooks
+
+printf "%s\n" "${_t_f_green}Configured:${_t_reset} \`core.hooksPath\` is now \`.githooks\`."

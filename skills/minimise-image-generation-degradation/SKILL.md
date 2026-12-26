@@ -1,12 +1,31 @@
 ---
 name: minimise-image-generation-degradation
-description: Automatically track generation indices, per-image AI pass counts, canonical source lineage, and transparent background removal across iterative image edits. Use whenever generating, editing, outpainting, or removing backgrounds from images so every output reports its Index and Passes automatically without multi-pass degradation.
+description: >
+    When: Generating, editing, outpainting, or removing backgrounds from images.
+    Activation auto: load and apply the skill automatically whenever
+    `trigger_condition` matches. Purpose: Track image generation indices, pass
+    counts, and canonical source lineage to avoid multi-pass degradation.
+    Automatically track generation indices, per-image AI pass counts, canonical
+    source lineage, and transparent background removal across iterative image
+    edits so every output reports its Index and Passes automatically without
+    multi-pass degradation
 metadata:
     id: 137ed534-d82d-46ff-90b2-1f12f45d2eb8
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: media-generation
+    route-order: 1
+    purpose: >-
+        Track image generation indices, pass counts, and canonical source lineage to
+        avoid multi-pass degradation. Automatically track generation indices,
+        per-image AI pass counts, canonical source lineage, and transparent
+        background removal across iterative image edits so every output reports its
+        Index and Passes automatically without multi-pass degradation
+    trigger: >-
+        Generating, editing, outpainting, or removing backgrounds from images
+    activation: auto
 ---
 
 # minimise-image-generation-degradation

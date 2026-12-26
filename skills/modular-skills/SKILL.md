@@ -1,30 +1,48 @@
 ---
 name: modular-skills
 description: >
-    Specification for modular, composable Agent Skills: immutable UUIDv4
-    identities, structured `Use skill:` YAML references, local-first
-    resolution with raw URL fallbacks, cycle prevention, deduplication
-    principles, and host-agnostic repository conventions. Pure reference
-    specification; consult when explicitly requested or referenced by another
-    skill.
+    When: Explicitly requested as a reference or referenced by another active
+    skill. Activation manual: never activate proactively; apply only when the
+    user explicitly says to use it or invokes it, or when another active skill
+    references it with a `Use skill:` block per the `modular-skills`
+    specification. Purpose: Pure architectural specification for modular,
+    UUID-identified, composable skills. Specification for modular, composable
+    Agent Skills: immutable UUIDv4 identities, structured `Use skill:` YAML
+    references, local-first resolution with raw URL fallbacks, cycle prevention,
+    deduplication principles, and host-agnostic repository conventions. Pure
+    reference specification
+disable-model-invocation: true
 metadata:
     id: f4b44096-8e23-4c84-bd33-969c7d8a31be
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: skill-management
+    route-order: 2
+    purpose: >-
+        Pure architectural specification for modular, UUID-identified, composable
+        skills. Specification for modular, composable Agent Skills: immutable UUIDv4
+        identities, structured `Use skill:` YAML references, local-first resolution
+        with raw URL fallbacks, cycle prevention, deduplication principles, and
+        host-agnostic repository conventions. Pure reference specification
+    trigger: >-
+        Explicitly requested as a reference or referenced by another active skill
+    activation: manual
 ---
 
 # Modular skills specification
 
 `metadata.id`: `f4b44096-8e23-4c84-bd33-969c7d8a31be`
 
+Manual-only: use this skill only when the user explicitly says to use it or invokes it, or when another active skill references it with a `Use skill:` block per the `modular-skills` specification.
+
 This skill is a pure architectural specification. By itself, it does not instruct an agent to create, edit, or delete files; any action must come from the user's prompt or from an invoking skill.
 
 ## Standard compliance and structure
 
 - Follow the open Agent Skills specification at `agentskills.io`: each skill is a directory named `<skill-name>` containing `SKILL.md` plus optional `scripts/`, `references/`, and `assets/` subdirectories.
-- Use only the six portable frontmatter fields—`name`, `description`, `license`, `compatibility`, `allowed-tools`, and `metadata`—so skills load cleanly across strict hosted clients as well as local agents.
+- Include the standard `agentskills.io` frontmatter fields—`name`, `description`, `license`, `compatibility`, `allowed-tools`, and `metadata`—so skills load cleanly across strict hosted clients as well as local agents. In this repository, the mandatory fields are `name`, `description`, and `metadata`, which must appear in that order, and additional fields are allowed after them; for example, a `manual` skill also carries the client-specific field `disable-model-invocation: true` and a manual-only line in its body for agents that ignore frontmatter.
 - Use 4-space indentation for YAML frontmatter and code blocks unless a language or style skill specifies otherwise.
 - Keep `SKILL.md` concise—ideally under 500 lines and 5,000 tokens—and move deep guidance, scripts, and templates into `references/`, `scripts/`, and `assets/` loaded on demand.
 
@@ -50,10 +68,10 @@ metadata:
 
 - Always generate new UUIDv4 values with a real cryptographic generator—such as `/proc/sys/kernel/random/uuid`, `uuidgen`, `python3 -c 'import uuid; print(uuid.uuid4())'`, or `node -e 'console.log(crypto.randomUUID())'`—never invent or hallucinate UUID strings in model output.
 - Whenever placing an existing UUID across multiple files to link an identity—frontmatter, body headers, `.agents/routes/*.md`, and `Use skill:` blocks—verify programmatically that every linked copy matches identically and every distinct skill has a unique UUID.
-- Order `metadata` keys as `id`, `source`, `author`, `author-url`, and `copyright`.
+- Order the mandatory `metadata` keys as `id`, `source`, `author`, `author-url`, and `copyright`, followed in this repository by the routing keys `route`, `route-order`, `purpose`, `trigger`, and `activation`; additional `metadata` keys may follow.
 - Repeat `` `metadata.id`: `<uuid>` `` on the first line directly under `# Title` in the Markdown body so agents that strip YAML frontmatter can still verify the skill's identity.
 - Include `compatibility` only when a skill has specific environment requirements; whenever present in frontmatter, repeat `` `compatibility`: <exact-value> `` directly below the `metadata.id` body line.
-- Leave unmodified third-party skills untouched; do not inject `metadata.id` or attribution fields into upstream copies.
+- Leave unmodified third-party skills untouched; do not inject `metadata.id` or attribution fields into upstream copies. This repository makes one exception: it adds a `metadata` mapping that holds only the routing fields, so third-party routing has the same source of truth as original skills.
 
 ## Reference syntax
 
@@ -107,8 +125,9 @@ Resolution rules in full:
 
 ## Repository routing layout
 
+- Each skill's `SKILL.md` frontmatter is the single source of truth for routing. Its `metadata` records `route`, `route-order`, `purpose`, `trigger`, and `activation`, and `script/sync-descriptions` generates the frontmatter `description`—in the form `When: <trigger>. Activation <auto|ask|manual>: <meaning>. Purpose: <purpose>`—and the route tables from those fields. Agents that read only `name` and `description` therefore receive the routing directly.
 - `AGENTS.md` at the repository root acts as a lightweight category router pointing to `.agents/routes/<category>.md`, keeping startup token overhead low as a repository grows.
-- Each `.agents/routes/<category>.md` table uses the columns `skill_name`, `metadata.id`, `relative_path`, `purpose`, `trigger_condition`, and `activation`.
+- Each generated `.agents/routes/<category>.md` table uses the columns `skill_name`, `metadata.id`, `relative_path`, `purpose`, `trigger_condition`, and `activation`.
 - Valid `activation` values are `auto`—apply automatically when `trigger_condition` matches, `ask`—ask the user before applying when `trigger_condition` matches, and `manual`—use only when explicitly invoked by the user or referenced by another skill.
 - Direct user instructions, project `AGENTS.md` files, and agent memory always override any `trigger_condition` or `activation` setting.
 - `README.md` at the repository root serves as a flat human-readable overview and is not required reading for AI agents.

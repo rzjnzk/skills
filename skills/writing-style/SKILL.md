@@ -1,15 +1,26 @@
 ---
 name: writing-style
 description: >
-    Use whenever writing English prose into a file or artefact, such as a
-    README, documentation, code comments, commit messages, or Anki card
-    fields. Not for chat replies.
+    When: Writing English prose into a file or artefact—such as a README,
+    documentation, code comments, commit messages, or Anki card fields; not for
+    chat replies. Activation auto: load and apply the skill automatically
+    whenever `trigger_condition` matches. Purpose: Formal Australian English
+    prose rules for files and artefacts
 metadata:
     id: d0f2f2ee-bfb6-46b7-8d0e-91703067dbff
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: authoring-and-style
+    route-order: 1
+    purpose: >-
+        Formal Australian English prose rules for files and artefacts
+    trigger: >-
+        Writing English prose into a file or artefact—such as a README,
+        documentation, code comments, commit messages, or Anki card fields; not for
+        chat replies
+    activation: auto
 ---
 
 # Formal English writing style

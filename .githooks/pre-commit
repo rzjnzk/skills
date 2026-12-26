@@ -1,0 +1,115 @@
+#!/bin/sh
+#
+# NAME
+#     pre-commit - keep skill descriptions and route tables in sync
+#
+# DESCRIPTION
+#     Runs `script/sync-descriptions` before every commit, then stages the
+#     regenerated `skills/*/SKILL.md` frontmatter and `.agents/routes/*.md`
+#     files. Aborts the commit with a clear message if the script fails.
+#     Enable it with `sh script/setup`.
+#
+# DEPENDENCIES
+#     - POSIX-compliant shell.
+#     - `git`.
+
+set -e
+
+_indent="    "
+
+_t_reset="$(tput sgr0 2> /dev/null || :)"
+_t_f_red="$(tput setaf 1 2> /dev/null || :)"
+
+_root="$(git rev-parse --show-toplevel)"
+
+cd -- "${_root}"
+
+if
+    ! test -f "${_root}/script/sync-descriptions"
+then
+    printf "%s\n" "${_t_f_red}Error:${_t_reset} pre-commit: \`script/sync-descriptions\` is missing." 1>&2
+
+    exit 1
+fi
+
+if
+    ! _output="$(sh "${_root}/script/sync-descriptions" 2>&1)"
+then
+    printf "%s\n" "${_output}" 1>&2
+    printf "%s\n" \
+        "${_t_f_red}Error:${_t_reset} pre-commit: \`script/sync-descriptions\` failed, so the commit was stopped." \
+        "${_indent}Fix the skill frontmatter reported above, then commit again." 1>&2
+
+    exit 1
+fi
+
+if
+    test -n "${_output}"
+then
+    printf "%s\n" "${_output}"
+fi
+
+git add -A -- skills .agents/routes
+
+# Stop the commit if a regenerated file still has unstaged changes, which
+# happens when a skill file was only partly staged.
+if
+    ! git diff --quiet -- skills .agents/routes
+then
+    printf "%s\n" \
+        "${_t_f_red}Error:${_t_reset} pre-commit: regenerated files still differ between the index and the work tree." \
+        "${_indent}Stage the whole of each changed skill file with \`git add\`, then commit again." 1>&2
+
+    exit 1
+fi
+
+
+# Validate frontmatter YAML with a real parser when one is available.
+_yaml_failed="false"
+
+if
+    command -v gh > /dev/null 2>&1 \
+    && gh skill --help > /dev/null 2>&1
+then
+    _gh_out="$(gh skill publish --dry-run . 2>&1 || :)"
+
+    if
+        test -n "$(printf "%s\n" "${_gh_out}" | sed -n "/^error[[:space:]]/p")"
+    then
+        printf "%s\n" "${_gh_out}" | sed -n "/^error[[:space:]]/p" 1>&2
+        _yaml_failed="true"
+    fi
+elif
+    command -v python3 > /dev/null 2>&1 \
+    && python3 -c "import yaml" > /dev/null 2>&1
+then
+    for \
+        _skill_md in skills/*/SKILL.md
+    do
+        if
+            ! python3 -c "import sys, yaml
+text = open(sys.argv[1], encoding='utf-8').read()
+parts = text.split('\n---\n', 1)
+if not text.startswith('---\n') or len(parts) != 2:
+    raise SystemExit('missing frontmatter')
+if not isinstance(yaml.safe_load(parts[0][4:]), dict):
+    raise SystemExit('frontmatter is not a mapping')
+" "${_skill_md}"
+        then
+            printf "%s\n" "${_skill_md}: invalid frontmatter YAML" 1>&2
+            _yaml_failed="true"
+        fi
+    done
+fi
+
+if
+    test "${_yaml_failed}" = "true"
+then
+    printf "%s\n" \
+        "${_t_f_red}Error:${_t_reset} pre-commit: frontmatter YAML is invalid, so the commit was stopped." \
+        "${_indent}Fix the files reported above, then commit again." 1>&2
+
+    exit 1
+fi
+
+exit 0

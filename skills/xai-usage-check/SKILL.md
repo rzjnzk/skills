@@ -1,10 +1,12 @@
 ---
 name: xai-usage-check
 description: >
-    Use when asked about xAI API spend, token usage, prepaid balance,
-    invoice, or spending limits, or about SuperGrok, Grok app, or Grok Bot
-    quota. Runs `scripts/xai_usage_check.py`, which probes every known usage
-    source over HTTP and prints one report.
+    When: User asks about xAI API spend, token usage, prepaid balance, invoice,
+    spending limits, or SuperGrok, Grok app, or Grok Bot quota. Activation auto:
+    load and apply the skill automatically whenever `trigger_condition` matches.
+    Purpose: Probe xAI API spend, balances, and Grok usage sources in one
+    report. Runs `scripts/xai_usage_check.py`, which probes every known usage
+    source over HTTP and prints one report
 compatibility: Requires Python 3, outbound internet access, and `XAI_API_KEY` or `XAI_MANAGEMENT_KEY`.
 metadata:
     id: f46dae07-9961-4c56-bd8d-b2a802cddf7d
@@ -12,6 +14,16 @@ metadata:
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: tools-and-usage
+    route-order: 1
+    purpose: >-
+        Probe xAI API spend, balances, and Grok usage sources in one report. Runs
+        `scripts/xai_usage_check.py`, which probes every known usage source over
+        HTTP and prints one report
+    trigger: >-
+        User asks about xAI API spend, token usage, prepaid balance, invoice,
+        spending limits, or SuperGrok, Grok app, or Grok Bot quota
+    activation: auto
 ---
 
 # xAI usage check

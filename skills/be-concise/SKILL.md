@@ -1,16 +1,28 @@
 ---
 name: be-concise
 description: >
-    Keep chat replies self-contained, plain-English, strictly numbered, and
-    high-density without vague shorthand or walls of text. Use whenever
-    explaining proposals, reporting completed actions, or asking questions in
-    chat. Applies to chat replies only, not written repository files.
+    When: Explaining proposals, reporting completed actions, or asking questions
+    in chat. Activation auto: load and apply the skill automatically whenever
+    `trigger_condition` matches. Purpose: Keep chat replies self-contained,
+    plain-English, strictly numbered, numerically nested, and high-density
+    without vague shorthand or walls of text. Applies to chat replies only, not
+    written repository files
 metadata:
     id: 7c525afd-18bc-4a1e-be35-0c50e8e86ac4
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: workflow-and-interaction
+    route-order: 2
+    purpose: >-
+        Keep chat replies self-contained, plain-English, strictly numbered,
+        numerically nested, and high-density without vague shorthand or walls of
+        text. Applies to chat replies only, not written repository files
+    trigger: >-
+        Explaining proposals, reporting completed actions, or asking questions in
+        chat
+    activation: auto
 ---
 
 # Be concise and clear in chat

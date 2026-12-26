@@ -1,13 +1,16 @@
 ---
 name: umbrella-commit
 description: >
-    Repo-history commit writer. Subject is a 50-character umbrella covering
-    every change in the diff; body uses 74-character imperative-mood
-    paragraphs with no bullets or indentation where each paragraph covers
-    exactly one change or area of change. Stages via `git add -A` from the
-    repo root, writes to a temporary file, commits with `git commit -F`, and
-    appends the `Is-ai-assisted-commit-message: true` trailer. Use when asked
-    to write a commit, commit changes, or on `/commit` or `/umbrella-commit`.
+    When: Asked to write or make a git commit, commit staged changes, or on
+    `/commit` or `/umbrella-commit`. Activation auto: load and apply the skill
+    automatically whenever `trigger_condition` matches. Purpose: Imperative
+    repository-history commit writer with a 50-character umbrella subject
+    covering every change in the diff and 74-character paragraphs. Repo-history
+    commit writer; body uses 74-character imperative-mood paragraphs with no
+    bullets or indentation where each paragraph covers exactly one change or
+    area of change; stages via `git add -A` from the repo root, writes to a
+    temporary file, commits with `git commit -F`, and appends the
+    `Is-ai-assisted-commit-message: true` trailer
 compatibility: Requires `git` and a shell environment to stage and commit changes.
 metadata:
     id: d6e70695-d3d1-40cd-a701-ce3826d0e0d6
@@ -15,6 +18,20 @@ metadata:
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: authoring-and-style
+    route-order: 4
+    purpose: >-
+        Imperative repository-history commit writer with a 50-character umbrella
+        subject covering every change in the diff and 74-character paragraphs.
+        Repo-history commit writer; body uses 74-character imperative-mood
+        paragraphs with no bullets or indentation where each paragraph covers
+        exactly one change or area of change; stages via `git add -A` from the repo
+        root, writes to a temporary file, commits with `git commit -F`, and appends
+        the `Is-ai-assisted-commit-message: true` trailer
+    trigger: >-
+        Asked to write or make a git commit, commit staged changes, or on `/commit`
+        or `/umbrella-commit`
+    activation: auto
 ---
 
 # Umbrella commit writer

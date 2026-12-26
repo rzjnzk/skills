@@ -1,16 +1,30 @@
 ---
 name: general-approach
 description: >
-    Use whenever designing, planning, architecting, or writing software or
-    tools, starting a new project, or choosing how to structure code. Covers
-    a modular, portable approach built on a strong foundation with a
-    platform-agnostic core, OS connectors, a thin CLI, and separate GUIs.
+    When: Designing, planning, architecting, or writing software or tools,
+    starting a new project, or choosing how to structure code. Activation auto:
+    load and apply the skill automatically whenever `trigger_condition` matches.
+    Purpose: Modular, portable software architecture with a core library, OS
+    connectors, thin CLI, and separate GUIs. Covers a modular, portable approach
+    built on a strong foundation with a platform-agnostic core, OS connectors, a
+    thin CLI, and separate GUIs
 metadata:
     id: 648bc0b5-a882-4d81-9469-c80d127a8e32
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: authoring-and-style
+    route-order: 3
+    purpose: >-
+        Modular, portable software architecture with a core library, OS connectors,
+        thin CLI, and separate GUIs. Covers a modular, portable approach built on a
+        strong foundation with a platform-agnostic core, OS connectors, a thin CLI,
+        and separate GUIs
+    trigger: >-
+        Designing, planning, architecting, or writing software or tools, starting a
+        new project, or choosing how to structure code
+    activation: auto
 ---
 
 # General approach to software

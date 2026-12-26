@@ -1,0 +1,19 @@
+name: Check skill descriptions and routes
+
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Check generated descriptions and route tables
+              run: sh script/sync-descriptions --check

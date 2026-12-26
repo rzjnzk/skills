@@ -1,16 +1,28 @@
 ---
 name: sh-style
 description: >
-    Use whenever writing or editing a POSIX `sh` script, or porting a tool to
-    `sh`. Covers portable POSIX `sh` style—including tool choice, quoting,
-    4-space layout, line continuation, comments, naming, error output, and
-    `tput` colours.
+    When: Writing or editing a POSIX `sh` script, or porting a tool to `sh`.
+    Activation auto: load and apply the skill automatically whenever
+    `trigger_condition` matches. Purpose: Portable POSIX `sh` scripting style
+    with 4-space layout and `sed`-based text handling. Covers portable POSIX
+    `sh` style—including tool choice, quoting, 4-space layout, line
+    continuation, comments, naming, error output, and `tput` colours
 metadata:
     id: 36658fff-7e55-423b-b3c7-f864d1d42402
     source: https://github.com/rzjnzk/skills
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: authoring-and-style
+    route-order: 2
+    purpose: >-
+        Portable POSIX `sh` scripting style with 4-space layout and `sed`-based text
+        handling. Covers portable POSIX `sh` style—including tool choice, quoting,
+        4-space layout, line continuation, comments, naming, error output, and
+        `tput` colours
+    trigger: >-
+        Writing or editing a POSIX `sh` script, or porting a tool to `sh`
+    activation: auto
 ---
 
 # Portable POSIX `sh` style

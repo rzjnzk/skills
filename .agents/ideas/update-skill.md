@@ -16,7 +16,7 @@ Provide a crisp, repeatable workflow whenever modifying an existing skill so rou
     - Update `metadata.copyright` end year to the current year when `metadata.source` belongs to the active repository.
     - Keep `compatibility` and `allowed-tools` accurate, repeating `` `compatibility`: <exact-value> `` directly below `` `metadata.id` `` in the body whenever `compatibility` is present.
 4. **Sync repository surfaces:**
-    - Update the skill's `purpose` in `.agents/routes/<category>.md` and `README.md` if its scope changed—leaving `trigger_condition` and `activation` untouched unless the user explicitly asked to change them.
+    - Update the skill's `metadata.purpose` in its frontmatter and its `README.md` row if its scope changed—leaving `metadata.trigger` and `metadata.activation` untouched unless the user explicitly asked to change them—then run `sh script/sync-descriptions` to regenerate the `description` and the `.agents/routes/<category>.md` tables, never editing them by hand.
     - Check whether any dependent `Use skill:` blocks across other skills need updated `arguments` or `context`, and update affected entries in `.agents/ideas/`.
 5. **Run repository validation:** Run local validation tests—such as `.github/scripts/test-skills.sh`—to confirm zero regressions.
 

@@ -1,8 +1,13 @@
 Caveman
 Copyright 2026 Julius Brussee
 
-This folder is an unmodified copy of skills/megacave from
+This folder is a modified copy of skills/megacave from
 https://github.com/JuliusBrussee/caveman at commit
 1f951fb4ad40ba63302c6e7f987147e034d599d9, used under the Apache License,
 Version 2.0 (see LICENSE). This repository is not affiliated with or
 endorsed by the Caveman project.
+
+Modified by rzjnzk/skills on 27 December 2026: added routing fields under
+`metadata` in SKILL.md and regenerated the frontmatter `description` from
+those fields, keeping every detail of the upstream description.
+Added a manual-only line to the body of SKILL.md.

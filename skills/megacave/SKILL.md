@@ -1,13 +1,30 @@
 ---
 name: megacave
 description: >
-  Caveman in Classical Chinese: 文言文 register, far fewer characters, technical
-  terms verbatim. Invoke only with /megacave or /caveman wenyan. Stays on until
-  "stop caveman" or "normal mode".
+  When: Only when the user explicitly invokes `/megacave` or `/caveman
+  wenyan`. Activation manual: never activate proactively; apply only when the
+  user explicitly says to use it or invokes it, or when another active skill
+  references it with a `Use skill:` block per the `modular-skills`
+  specification. Purpose: Classical Chinese variant of `caveman` preserving
+  technical terms verbatim. Caveman in Classical Chinese: 文言文 register,
+  far fewer characters, technical terms verbatim. Stays on until "stop
+  caveman" or "normal mode"
 disable-model-invocation: true
+metadata:
+  route: workflow-and-interaction
+  route-order: 5
+  purpose: >-
+      Classical Chinese variant of `caveman` preserving technical terms verbatim.
+      Caveman in Classical Chinese: 文言文 register, far fewer characters,
+      technical terms verbatim. Stays on until "stop caveman" or "normal mode"
+  trigger: >-
+      Only when the user explicitly invokes `/megacave` or `/caveman wenyan`
+  activation: manual
 ---
 
 # megacave
+
+Manual-only: use this skill only when the user explicitly says to use it or invokes it, or when another active skill references it with a `Use skill:` block per the `modular-skills` specification.
 
 以文言答。技術之實皆存，唯贅言去之。
 

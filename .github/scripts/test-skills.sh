@@ -105,6 +105,7 @@ _en_dash="$(printf "\342\200\223")"
 _em_dash="$(printf "\342\200\224")"
 _placeholder_uuid="00000000-0000-4000-8000-000000000000"
 _expected_meta_order="id source author author-url copyright"
+_expected_routing_meta="route route-order purpose trigger activation"
 _expected_route_hdr="skill_name|metadata.id|relative_path|purpose|trigger_condition|activation"
 _resolution_rule="Resolve referenced skills locally first${_em_dash}checking installed skills, then sibling \`skills/<name>/SKILL.md\`${_em_dash}and confirm \`metadata.id\` matches; fetch the fallback URL only if missing locally or the ID mismatches. Track loaded \`metadata.id\` values in context and never re-read an already loaded skill; simply note and apply it at each subsequent reference."
 _uuid_bre="[0-9A-Fa-f]\{8\}-[0-9A-Fa-f]\{4\}-4[0-9A-Fa-f]\{3\}-[89abAB][0-9A-Fa-f]\{3\}-[0-9A-Fa-f]\{12\}"
@@ -472,6 +473,28 @@ _unquote_yaml_scalar()
     printf "%s" "${_s}"
 )
 
+# Succeed when every mandatory key in `$2` appears in `$1` in that relative
+# order. Extra keys are allowed anywhere.
+_meta_order_ok()
+{
+    _mo_have=" ${1} "
+    _mo_rest="${_mo_have}"
+
+    for \
+        _mo_req in ${2}
+    do
+        if
+            test "${_mo_rest#* "${_mo_req}" }" = "${_mo_rest}"
+        then
+            return 1
+        fi
+
+        _mo_rest=" ${_mo_rest#* "${_mo_req}" }"
+    done
+
+    return 0
+}
+
 # Parse a skill frontmatter YAML file into `_fm_*` global variables.
 _parse_frontmatter()
 {
@@ -498,6 +521,7 @@ _parse_frontmatter()
     _pf_cur_key=""
     _pf_block_mode=""
     _pf_in_meta="false"
+    _pf_meta_block_ind="-1"
     _pf_lineno="0"
 
     while
@@ -560,6 +584,16 @@ _parse_frontmatter()
             elif
                 test "${_pf_in_meta}" = "true"
             then
+                # Skip continuation lines of a `>-` block scalar.
+                if
+                    test "${_pf_meta_block_ind}" -ge 0 \
+                    && test "${_pf_ind}" -gt "${_pf_meta_block_ind}"
+                then
+                    continue
+                fi
+
+                _pf_meta_block_ind="-1"
+
                 if
                     test "${_pf_trim#*:}" = "${_pf_trim}"
                 then
@@ -571,6 +605,15 @@ _parse_frontmatter()
 
                 _mk="$(_trim "${_pf_trim%%:*}")"
                 _mv="$(_unquote_yaml_scalar "${_pf_trim#*:}")"
+
+                if
+                    test "${_mv}" = ">" \
+                    || test "${_mv}" = ">-" \
+                    || test "${_mv}" = "|" \
+                    || test "${_mv}" = "|-"
+                then
+                    _pf_meta_block_ind="${_pf_ind}"
+                fi
 
                 if
                     test -z "${_fm_meta_keys}"
@@ -1322,18 +1365,38 @@ do
     # Original skill strict checks.
     _orig_count="$((_orig_count + 1))"
 
+    # Require the mandatory top-level fields in order; allow any extra fields.
+    _prev_pos="0"
+
     for \
-        _k in ${_fm_keys}
+        _req in name description metadata
     do
+        _pos="0"
+        _idx="0"
+
+        for \
+            _k in ${_fm_keys}
+        do
+            _idx="$((_idx + 1))"
+
+            if
+                test "${_k}" = "${_req}" \
+                && test "${_pos}" -eq 0
+            then
+                _pos="${_idx}"
+            fi
+        done
+
         if
-            test "${_k}" != "name" \
-            && test "${_k}" != "description" \
-            && test "${_k}" != "license" \
-            && test "${_k}" != "compatibility" \
-            && test "${_k}" != "allowed-tools" \
-            && test "${_k}" != "metadata"
+            test "${_pos}" -eq 0
         then
-            _add_error "${_rel}: non-portable frontmatter key '${_k}'"
+            _add_error "${_rel}: missing mandatory frontmatter field '${_req}'"
+        elif
+            test "${_pos}" -lt "${_prev_pos}"
+        then
+            _add_error "${_rel}: mandatory frontmatter field '${_req}' is out of order"
+        else
+            _prev_pos="${_pos}"
         fi
     done
 
@@ -1348,9 +1411,9 @@ do
     fi
 
     if
-        test "${_fm_meta_keys}" != "${_expected_meta_order}"
+        ! _meta_order_ok "${_fm_meta_keys}" "${_expected_meta_order} ${_expected_routing_meta}"
     then
-        _add_error "${_rel}: metadata key order '${_fm_meta_keys}' != '${_expected_meta_order}'"
+        _add_error "${_rel}: mandatory metadata keys must appear in the order '${_expected_meta_order} ${_expected_routing_meta}', got '${_fm_meta_keys}'"
     fi
 
     if
@@ -2097,6 +2160,159 @@ then
 fi
 
 # END Step 7: Syntax-check bundled scripts (`.sh` and `.py`).
+
+# BEGIN Step 8: Frontmatter routing workflow checks.
+
+# Run the generated-file check, which also covers the generated descriptions,
+# the generated route tables, `disable-model-invocation`, and the manual-only
+# body line.
+if
+    test -f "${_root}/script/sync-descriptions"
+then
+    if
+        ! _sync_out="$(sh "${_root}/script/sync-descriptions" --check 2>&1)"
+    then
+        _add_error "script/sync-descriptions --check failed: $(_collapse_ws "${_sync_out}")"
+    fi
+else
+    _add_error "script/sync-descriptions is missing"
+fi
+
+for \
+    _req_script in script/setup script/sync-descriptions .githooks/pre-commit
+do
+    if
+        ! test -f "${_root}/${_req_script}"
+    then
+        _add_error "${_req_script} is missing"
+    elif
+        ! test -x "${_root}/${_req_script}"
+    then
+        _add_error "${_req_script} is not executable"
+    elif
+        test "$(sed -n "1p" -- "${_root}/${_req_script}")" != "#!/bin/sh"
+    then
+        _add_error "${_req_script} does not start with #!/bin/sh"
+    fi
+done
+
+if
+    test -e "${_root}/scripts/setup.sh" \
+    || test -e "${_root}/scripts/sync-descriptions.sh"
+then
+    _add_error "old scripts/*.sh copies exist; use script/setup and script/sync-descriptions"
+fi
+
+# Reject stale references to the old script paths.
+_stale_refs=""
+
+for \
+    _tracked in $(git -C "${_root}" ls-files)
+do
+    if
+        test "${_tracked}" = ".github/scripts/test-skills.sh" \
+        || ! test -f "${_root}/${_tracked}"
+    then
+        continue
+    fi
+
+    if
+        test -n "$(sed -n "/scripts\/sync-descriptions\.sh/p; /scripts\/setup\.sh/p" -- "${_root}/${_tracked}")"
+    then
+        _stale_refs="${_stale_refs} ${_tracked}"
+    fi
+done
+
+if
+    test -n "${_stale_refs}"
+then
+    _add_error "stale references to scripts/*.sh: $(_collapse_ws "${_stale_refs}")"
+fi
+
+# Validate frontmatter YAML with a real parser.
+if
+    command -v gh > /dev/null 2>&1 \
+    && gh skill --help > /dev/null 2>&1
+then
+    _gh_out="$(cd -- "${_root}" && gh skill publish --dry-run . 2>&1 || :)"
+    printf "%s\n" "${_gh_out}" > "${_tmpdir}/gh_lint.txt"
+    sed -n "s/^error[[:space:]]/error /p" "${_tmpdir}/gh_lint.txt" > "${_tmpdir}/gh_errors.txt"
+
+    if
+        test -s "${_tmpdir}/gh_errors.txt"
+    then
+        while
+            IFS="" read -r _gh_err \
+            || test -n "${_gh_err}"
+        do
+            _add_error "gh skill publish --dry-run: ${_gh_err}"
+        done \
+        < "${_tmpdir}/gh_errors.txt"
+    fi
+elif
+    command -v python3 > /dev/null 2>&1 \
+    && python3 -c "import yaml" > /dev/null 2>&1
+then
+    for \
+        _skill_md in "${_root}"/skills/*/SKILL.md
+    do
+        if
+            ! python3 -c "import sys, yaml
+text = open(sys.argv[1], encoding='utf-8').read()
+parts = text.split('\n---\n', 1)
+if not text.startswith('---\n') or len(parts) != 2:
+    raise SystemExit('missing frontmatter')
+data = yaml.safe_load(parts[0][4:])
+if not isinstance(data, dict):
+    raise SystemExit('frontmatter is not a mapping')
+" "${_skill_md}" 2> "${_tmpdir}/yaml_err.txt"
+        then
+            _add_error "${_skill_md#"${_root}/"}: invalid frontmatter YAML: $(_collapse_ws "$(cat -- "${_tmpdir}/yaml_err.txt")")"
+        fi
+    done
+else
+    _add_error "no YAML parser available: install gh with gh skill, or python3 with PyYAML"
+fi
+
+# Third-party caveman-family copies must declare their modifications.
+for \
+    _tp in caveman ultracave megacave
+do
+    _notice="${_root}/skills/${_tp}/NOTICE"
+
+    if
+        ! test -f "${_notice}"
+    then
+        _add_error "skills/${_tp}/NOTICE is missing"
+    else
+        if
+            test -z "$(sed -n "/modified copy of skills\/${_tp}/p" -- "${_notice}")" \
+            || test -z "$(sed -n "/^Modified by /p" -- "${_notice}")"
+        then
+            _add_error "skills/${_tp}/NOTICE must state that the copy is modified and describe the changes"
+        fi
+
+        if
+            test -n "$(sed -n "/unmodified copy/p" -- "${_notice}")"
+        then
+            _add_error "skills/${_tp}/NOTICE still claims to be an unmodified copy"
+        fi
+    fi
+
+    if
+        ! test -f "${_root}/skills/${_tp}/LICENSE"
+    then
+        _add_error "skills/${_tp}/LICENSE is missing"
+    fi
+done
+
+if
+    test -n "$(sed -n "/Third-party skills are unmodified/p" -- "${_root}/README.md")"
+then
+    _add_error "README.md still describes third-party skills as unmodified copies"
+fi
+
+# END Step 8: Frontmatter routing workflow checks.
 
 # BEGIN Report results.
 

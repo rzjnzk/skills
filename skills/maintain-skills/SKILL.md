@@ -1,12 +1,16 @@
 ---
 name: maintain-skills
 description: >
-    Audit, modularise, deduplicate, and perform housekeeping on a skills
-    repository or collection. Ensures immutable UUIDv4 identities, ordered
-    attribution metadata, accurate `compatibility` and `allowed-tools`,
-    modified-only copyright year updates, safe migration of outdated
-    references, operational URL syncing on forks or renames, and routing
-    consistency.
+    When: User asks to audit, modularise, deduplicate, normalise, or maintain a
+    skills repository or collection. Activation auto: load and apply the skill
+    automatically whenever `trigger_condition` matches. Purpose: Audit,
+    modularise, deduplicate, sync operational URLs, and maintain skill
+    frontmatter and routing. Audit, modularise, deduplicate, and perform
+    housekeeping on a skills repository or collection; ensures immutable UUIDv4
+    identities, ordered attribution metadata, accurate `compatibility` and
+    `allowed-tools`, modified-only copyright year updates, safe migration of
+    outdated references, operational URL syncing on forks or renames, and
+    routing consistency
 compatibility: >
     Requires read and write access to the target skills collection; optional
     `git` access to inspect remotes and per-skill modification years.
@@ -16,6 +20,20 @@ metadata:
     author: Robert Zack Jaidyn Norris-Karr
     author-url: https://github.com/rzjnzk
     copyright: Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+    route: skill-management
+    route-order: 4
+    purpose: >-
+        Audit, modularise, deduplicate, sync operational URLs, and maintain skill
+        frontmatter and routing. Audit, modularise, deduplicate, and perform
+        housekeeping on a skills repository or collection; ensures immutable UUIDv4
+        identities, ordered attribution metadata, accurate `compatibility` and
+        `allowed-tools`, modified-only copyright year updates, safe migration of
+        outdated references, operational URL syncing on forks or renames, and
+        routing consistency
+    trigger: >-
+        User asks to audit, modularise, deduplicate, normalise, or maintain a skills
+        repository or collection
+    activation: auto
 ---
 
 # Maintain and modularise a skills collection
@@ -63,7 +81,7 @@ Inspect the collection thoroughly before proposing edits:
 1. **Identities and frontmatter housekeeping:**
     - Confirm every original skill—whether altered or unaltered, referenced or unreferenced—has a unique UUIDv4 in `metadata.id` and an identical `` `metadata.id`: `<uuid>` `` line directly below `# Title`.
     - Enforce 4-space YAML frontmatter and code-block indentation unless a skill's language style specifies otherwise.
-    - Enforce portable `agentskills.io` frontmatter fields only, with `metadata` ordered as `id`, `source`, `author`, `author-url`, and `copyright`.
+    - Require the mandatory frontmatter fields `name`, `description`, and `metadata`, in that order, with `metadata` ordered as `id`, `source`, `author`, `author-url`, and `copyright`, followed in this repository by the routing fields `route`, `route-order`, `purpose`, `trigger`, and `activation`. Allow additional fields anywhere after the mandatory ones, and never remove a field merely because it is not mandatory. A `manual` skill also carries `disable-model-invocation: true` and a manual-only line in its body, both maintained by `script/sync-descriptions`.
     - Check `compatibility` against actual skill behaviour: include it in both frontmatter and body only when specific environment requirements exist, and remove stale entries.
     - Check `allowed-tools` against actual tool needs: keep entries accurate and minimal, and remove overly broad or unnecessary pre-approvals.
     - **Copyright years:** Update a skill's copyright end year—such as `2026` to `2026–2027`—only when that skill was substantively modified in that year, verified via `git log -1 --format=%ad --date=format:%Y -- <skill-dir>` or edits made during the current run. Never bump copyright years on unmodified skills.
@@ -85,7 +103,9 @@ Inspect the collection thoroughly before proposing edits:
     - Verify zero duplicate `metadata.id` values, zero broken local paths or `fallback` URLs, and valid two-sentence resolution notes in every skill that references another skill.
     - Check for cycles in `Use skill:` references and verify every participating skill includes the cycle-safe resolution rule.
     - Verify `AGENTS.md`, all `.agents/routes/*.md` tables, and `README.md` are complete, accurate, and free of stale entries.
+    - In this repository, confirm that every skill's frontmatter `metadata` carries `route`, `route-order`, `purpose`, `trigger`, and `activation`, and run `sh script/sync-descriptions --check` to confirm that every generated `description` and every generated `.agents/routes/*.md` table matches the frontmatter. If the check fails, propose running `sh script/sync-descriptions`, and never repair generated files by hand.
+    - Confirm that the clone uses the tracked hook by checking `git config --get core.hooksPath`; if it is unset, propose `sh script/setup`.
 
 ## Execution
 
-Present a concise, grouped summary of all proposed changes and any ambiguities through `ask-first`. Apply edits only after user confirmation, then verify programmatically that frontmatter parsing, UUID uniqueness and cross-file equality, reference resolution, and routing consistency all pass.
+Present a concise, grouped summary of all proposed changes and any ambiguities through `ask-first`. Apply edits only after user confirmation, then verify programmatically that frontmatter parsing, UUID uniqueness and cross-file equality, reference resolution, and routing consistency all pass, including `sh script/sync-descriptions --check` in this repository.
