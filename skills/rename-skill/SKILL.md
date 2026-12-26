@@ -3,12 +3,12 @@ name: rename-skill
 description: >
     When: User asks to rename a skill and update references across a skills
     repository. Activation auto: load and apply the skill automatically whenever
-    `trigger_condition` matches. Purpose: Safely rename a skill while preserving
-    `metadata.id` and updating every exact reference. Rename a skill directory
-    and frontmatter `name` while preserving its immutable `metadata.id`, and
-    safely update every exact reference across `AGENTS.md`, `.agents/routes/`,
-    `README.md`, `modular-skills` `Use skill:` blocks, and other files without
-    corrupting coincidental substring matches
+    the skill's When condition matches. Purpose: Safely rename a skill while
+    preserving `metadata.id` and updating every exact reference. Rename a skill
+    directory and frontmatter `name` while preserving its immutable
+    `metadata.id`, and safely update every exact reference across `AGENTS.md`,
+    `.agents/routes/`, `README.md`, `modular-skills` `Use skill:` blocks, and
+    other files without corrupting coincidental substring matches
 compatibility: Requires read and write access to the target skills repository or collection.
 metadata:
     id: 98bc9d6e-1d4b-44cf-9fc4-2b6a8faf25dd

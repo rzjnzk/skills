@@ -34,8 +34,8 @@ The frontmatter `description` is generated from these fields in the form `When: 
 
 Each skill's `metadata.activation`, repeated in its `description` and in its generated route table, defines an `activation` value:
 
-- `auto`: load and apply the skill automatically whenever `trigger_condition` matches.
-- `ask`: pause and ask the user whether to apply the skill whenever `trigger_condition` matches.
+- `auto`: load and apply the skill automatically whenever the skill's When condition matches.
+- `ask`: pause and ask the user whether to apply the skill whenever the skill's When condition matches.
 - `manual`: never activate proactively; apply only when the user explicitly says to use it or invokes it, or when another active skill references it with a `Use skill:` block per the `modular-skills` specification.
 
 Direct user instructions, project `AGENTS.md` files, and agent memory always override any route's `trigger_condition` and `activation` setting.

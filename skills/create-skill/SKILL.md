@@ -3,8 +3,8 @@ name: create-skill
 description: >
     When: User asks to create a new skill or turn a workflow, schedule, script,
     or instruction set into a skill. Activation auto: load and apply the skill
-    automatically whenever `trigger_condition` matches. Purpose: Create new
-    skills on demand or extract workflows, schedules, and instructions into
+    automatically whenever the skill's When condition matches. Purpose: Create
+    new skills on demand or extract workflows, schedules, and instructions into
     skills. Create new Agent Skills on demand or extract workflows, schedules,
     persistent instructions, scripts, or memories from an agent, bot, or
     workspace into reusable skills; evaluates existing skills across local

@@ -3,13 +3,13 @@ name: delete-skill
 description: >
     When: User asks to delete or remove one or more skills from a skills
     repository. Activation auto: load and apply the skill automatically whenever
-    `trigger_condition` matches. Purpose: Audit dependencies, present exact
-    removal plans and repercussions upfront, and safely delete skills. Safely
-    delete one or more skills from a repository or collection; audits external
-    `modular-skills` references, suppresses internal-only warnings within
-    multi-skill deletions, presents every exact file deletion, line removal, and
-    potential repercussion upfront, and removes references cleanly before
-    deleting files
+    the skill's When condition matches. Purpose: Audit dependencies, present
+    exact removal plans and repercussions upfront, and safely delete skills.
+    Safely delete one or more skills from a repository or collection; audits
+    external `modular-skills` references, suppresses internal-only warnings
+    within multi-skill deletions, presents every exact file deletion, line
+    removal, and potential repercussion upfront, and removes references cleanly
+    before deleting files
 compatibility: Requires read and write access to the target skills repository or collection.
 metadata:
     id: 63bac592-cf14-48b2-af92-8b03d29f08f8

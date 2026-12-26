@@ -3,13 +3,13 @@ name: ask-first
 description: >
     When: Starting a multi-step or autonomous task where unresolved choices,
     trade-offs, or scope ambiguities exist. Activation auto: load and apply the
-    skill automatically whenever `trigger_condition` matches. Purpose: Upfront
-    planning and question batching for hands-free autonomous runs with deferred
-    stop-points. Upfront planning and clarification workflow for autonomous
-    tasks; resolves near-certain choices from prompt and context, confirms
-    likely answers, asks all remaining open questions and tradeoffs upfront so
-    work runs hands-free to completion, and defers any unforeseen mid-task
-    questions to minimal stop-points
+    skill automatically whenever the skill's When condition matches. Purpose:
+    Upfront planning and question batching for hands-free autonomous runs with
+    deferred stop-points. Upfront planning and clarification workflow for
+    autonomous tasks; resolves near-certain choices from prompt and context,
+    confirms likely answers, asks all remaining open questions and tradeoffs
+    upfront so work runs hands-free to completion, and defers any unforeseen
+    mid-task questions to minimal stop-points
 metadata:
     id: cfd522a2-d8e8-4d52-a5f4-e9028ca13462
     source: https://github.com/rzjnzk/skills

@@ -3,7 +3,7 @@ name: maintain-skills
 description: >
     When: User asks to audit, modularise, deduplicate, normalise, or maintain a
     skills repository or collection. Activation auto: load and apply the skill
-    automatically whenever `trigger_condition` matches. Purpose: Audit,
+    automatically whenever the skill's When condition matches. Purpose: Audit,
     modularise, deduplicate, sync operational URLs, and maintain skill
     frontmatter and routing. Audit, modularise, deduplicate, and perform
     housekeeping on a skills repository or collection; ensures immutable UUIDv4

@@ -2,8 +2,8 @@
 name: minimise-image-generation-degradation
 description: >
     When: Generating, editing, outpainting, or removing backgrounds from images.
-    Activation auto: load and apply the skill automatically whenever
-    `trigger_condition` matches. Purpose: Track image generation indices, pass
+    Activation auto: load and apply the skill automatically whenever the skill's
+    When condition matches. Purpose: Track image generation indices, pass
     counts, and canonical source lineage to avoid multi-pass degradation.
     Automatically track generation indices, per-image AI pass counts, canonical
     source lineage, and transparent background removal across iterative image

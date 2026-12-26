@@ -4,8 +4,8 @@ description: >
     When: Writing English prose into a file or artefact—such as a README,
     documentation, code comments, commit messages, or Anki card fields; not for
     chat replies. Activation auto: load and apply the skill automatically
-    whenever `trigger_condition` matches. Purpose: Formal Australian English
-    prose rules for files and artefacts
+    whenever the skill's When condition matches. Purpose: Formal Australian
+    English prose rules for files and artefacts
 metadata:
     id: d0f2f2ee-bfb6-46b7-8d0e-91703067dbff
     source: https://github.com/rzjnzk/skills

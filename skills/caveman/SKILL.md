@@ -3,10 +3,10 @@ name: caveman
 description: >
   When: User writes `/caveman`, `'caveman mode'`, `'talk like caveman'`, `'be
   brief'`, or `'less tokens'`. Activation auto: load and apply the skill
-  automatically whenever `trigger_condition` matches. Purpose: Terse chat
-  replies that preserve every technical fact until switched off. Terse caveman
-  voice: answer first, fluff gone, every technical fact kept. Stays on until
-  "stop caveman" or "normal mode"
+  automatically whenever the skill's When condition matches. Purpose: Terse
+  chat replies that preserve every technical fact until switched off. Terse
+  caveman voice: answer first, fluff gone, every technical fact kept. Stays on
+  until "stop caveman" or "normal mode"
 metadata:
   route: workflow-and-interaction
   route-order: 3

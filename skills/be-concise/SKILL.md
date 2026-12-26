@@ -3,10 +3,10 @@ name: be-concise
 description: >
     When: Explaining proposals, reporting completed actions, or asking questions
     in chat. Activation auto: load and apply the skill automatically whenever
-    `trigger_condition` matches. Purpose: Keep chat replies self-contained,
-    plain-English, strictly numbered, numerically nested, and high-density
-    without vague shorthand or walls of text. Applies to chat replies only, not
-    written repository files
+    the skill's When condition matches. Purpose: Keep chat replies
+    self-contained, plain-English, strictly numbered, numerically nested, and
+    high-density without vague shorthand or walls of text. Applies to chat
+    replies only, not written repository files
 metadata:
     id: 7c525afd-18bc-4a1e-be35-0c50e8e86ac4
     source: https://github.com/rzjnzk/skills
