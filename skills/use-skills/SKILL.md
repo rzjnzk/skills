@@ -35,7 +35,7 @@ Resolve the root routing index in order:
 
 ## Step 2: route selectively and apply
 
-- Read the category routing table in `AGENTS.md` and open **only** the `agent-routes/<category>.md` files whose `open_when` condition matches the current task—using local files first and the matching remote raw path only as a fallback.
+- Read the category routing table in `AGENTS.md` and open **only** the `.agents/routes/<category>.md` files whose `open_when` condition matches the current task—using local files first and the matching remote raw path only as a fallback.
 - For each matching skill row in an opened route file, follow its `activation` rule:
     - `auto`: load and apply the skill automatically.
     - `ask`: ask the user before loading and applying the skill.

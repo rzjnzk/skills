@@ -84,7 +84,7 @@ Inspect the collection thoroughly before proposing edits:
 5. **Graph and routing integrity:**
     - Verify zero duplicate `metadata.id` values, zero broken local paths or `fallback` URLs, and valid two-sentence resolution notes in every skill that references another skill.
     - Check for cycles in `Use skill:` references and verify every participating skill includes the cycle-safe resolution rule.
-    - Verify `AGENTS.md`, all `agent-routes/*.md` tables, and `README.md` are complete, accurate, and free of stale entries.
+    - Verify `AGENTS.md`, all `.agents/routes/*.md` tables, and `README.md` are complete, accurate, and free of stale entries.
 
 ## Execution
 

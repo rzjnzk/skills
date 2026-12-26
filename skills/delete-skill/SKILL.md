@@ -44,7 +44,7 @@ fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-
     - Confirm the exact skill or set of skills to delete and verify each target directory and `metadata.id` exists.
 
 2. **Audit all references across the repository:**
-    - Search efficiently by both skill name—with strict token boundaries—and `metadata.id` across `skills/`, `AGENTS.md`, `agent-routes/`, `README.md`, workflows, and scripts.
+    - Search efficiently by both skill name—with strict token boundaries—and `metadata.id` across `skills/`, `AGENTS.md`, `.agents/routes/`, `README.md`, workflows, and scripts.
     - Partition referencing skills into two groups:
         - **External references:** Skills *outside* the deletion set that reference any skill inside the deletion set via `modular-skills` or prose.
         - **Internal-only references:** References exclusively between skills that are all inside the same deletion set. When deleting multiple skills and no external skill references any of them, do not raise an unnecessary cross-reference warning.
@@ -52,11 +52,11 @@ fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/modular-
 3. **Present exact planned actions and repercussions upfront:**
     - Before deleting or editing anything, present a complete, explicit plan via `ask-first` listing:
         - Every exact directory and file that will be deleted.
-        - Every exact line or block that will be removed or edited in `AGENTS.md`, `agent-routes/*.md`, `README.md`, and any other files.
-        - Every potential repercussion—including external skills whose `Use skill:` dependency will break, any `agent-routes/<category>.md` file that would become empty and whether to remove its route from `AGENTS.md`, and any broken README or workflow examples.
+        - Every exact line or block that will be removed or edited in `AGENTS.md`, `.agents/routes/*.md`, `README.md`, and any other files.
+        - Every potential repercussion—including external skills whose `Use skill:` dependency will break, any `.agents/routes/<category>.md` file that would become empty and whether to remove its route from `AGENTS.md`, and any broken README or workflow examples.
     - Ask the user how to handle any repercussions and wait for explicit approval before making changes.
 
 4. **Execute in safe order and verify:**
-    - First remove or update all approved references across `AGENTS.md`, `agent-routes/*.md`, `README.md`, and any other affected files.
+    - First remove or update all approved references across `AGENTS.md`, `.agents/routes/*.md`, `README.md`, and any other affected files.
     - Next delete the target skill directories—using `git rm -r` inside a Git repository.
     - Run a final search by name and `metadata.id` to verify no unintended dangling references remain.

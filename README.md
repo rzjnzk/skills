@@ -2,7 +2,7 @@
 
 Agent skills for AI coding assistants, autonomous bots, and chat agents, built to the open [Agent Skills specification](https://agentskills.io/specification). Each skill is a directory under `skills/` containing a `SKILL.md` plus optional `scripts/`, `references/`, and `assets/`.
 
-This `README.md` is a human-readable overview and installation guide. AI agents should consult `AGENTS.md` and `agent-routes/` instead.
+This `README.md` is a human-readable overview and installation guide. AI agents should consult `AGENTS.md` and `.agents/routes/` instead.
 
 ## Specification compliance
 

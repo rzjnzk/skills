@@ -3,7 +3,7 @@ name: rename-skill
 description: >
     Rename a skill directory and frontmatter `name` while preserving its
     immutable `metadata.id`, and safely update every exact reference across
-    `AGENTS.md`, `agent-routes/`, `README.md`, `modular-skills` `Use skill:`
+    `AGENTS.md`, `.agents/routes/`, `README.md`, `modular-skills` `Use skill:`
     blocks, and other files without corrupting coincidental substring matches.
 compatibility: Requires read and write access to the target skills repository or collection.
 metadata:
@@ -58,7 +58,7 @@ context: |
     - Run targeted, token-bounded searches—such as `rg` with strict non-identifier boundaries around the old name, plus a search for the skill's `metadata.id`—rather than reading unrelated files into context.
     - Enumerate every location referencing the skill:
         - The skill directory and its `SKILL.md` frontmatter `name:`.
-        - `AGENTS.md` and `agent-routes/*.md`—both `skill_name` and `relative_path`.
+        - `AGENTS.md` and `.agents/routes/*.md`—both `skill_name` and `relative_path`.
         - `README.md`—the human-readable skills table and any installation examples.
         - All `Use skill:` YAML blocks—both `skill:` and the `fallback:` raw URL path, verified against `metadata.id`.
         - Any remaining backtick references, scripts, workflows, or relative paths across the repository.

@@ -10,10 +10,10 @@ Open only the route files whose `open_when` condition matches the current task s
 
 | route | relative_path | open_when |
 |---|---|---|
-| `authoring-and-style` | `agent-routes/authoring-and-style.md` | Writing English prose to files, writing or editing POSIX `sh` scripts, designing or architecting software, or writing git commits |
-| `workflow-and-interaction` | `agent-routes/workflow-and-interaction.md` | Starting a multi-step autonomous task with unresolved choices or trade-offs, or toggling terse chat reply modes |
-| `skill-management` | `agent-routes/skill-management.md` | Creating, extracting, auditing, modularising, renaming, deleting, or explicitly loading skills |
-| `tools-and-usage` | `agent-routes/tools-and-usage.md` | Checking xAI API spend, token usage, prepaid balance, invoices, limits, or Grok quotas |
+| `authoring-and-style` | `.agents/routes/authoring-and-style.md` | Writing English prose to files, writing or editing POSIX `sh` scripts, designing or architecting software, or writing git commits |
+| `workflow-and-interaction` | `.agents/routes/workflow-and-interaction.md` | Starting a multi-step autonomous task with unresolved choices or trade-offs, or toggling terse chat reply modes |
+| `skill-management` | `.agents/routes/skill-management.md` | Creating, extracting, auditing, modularising, renaming, deleting, or explicitly loading skills |
+| `tools-and-usage` | `.agents/routes/tools-and-usage.md` | Checking xAI API spend, token usage, prepaid balance, invoices, limits, or Grok quotas |
 
 ## Activation and overrides
 
@@ -31,4 +31,8 @@ Resolve referenced skills locally first—checking installed skills, then siblin
 
 ## Maintenance
 
-Update `AGENTS.md`, the relevant `agent-routes/<category>.md` table, and `README.md` in the same commit whenever a skill is added, renamed, deleted, or has its purpose, trigger condition, or activation mode changed.
+Update `AGENTS.md`, the relevant `.agents/routes/<category>.md` table, and `README.md` in the same commit whenever a skill is added, renamed, or deleted. Respect `.agents/routes/` strictly: add or remove rows only when skills are added or removed, alter a `trigger_condition` or toggle an `activation` value—`auto`, `ask`, or `manual`—only when explicitly instructed by the user, and always preserve the exact six-column table format.
+
+## Skill ideas
+
+Store new skill ideas and planned alterations to existing skills in `.agents/ideas/`—indexed in `.agents/ideas/README.md`—rather than adding them to `AGENTS.md`. Whenever any implemented skill or skill idea changes, review `.agents/ideas/` and update only the affected idea files and `.agents/ideas/README.md` so no idea assumes an outdated implementation, name, or superseded skill.

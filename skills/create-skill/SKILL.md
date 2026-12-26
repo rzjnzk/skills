@@ -66,7 +66,7 @@ Apply `ask-first` to confirm auto-determined values and ask every unresolved upf
 - **Destination:** Local folder, repository clone, or remote target, plus exact `skill_name`.
 - **Modularity:** Whether to create **modular** skills following `modular-skills`—reusing existing skills and extracting reusable shared pieces—or **standalone** self-contained skills.
 - **Reference scope:** If modular, confirm which skills may be referenced—for example, only skills within the same repository or collection, or also external local or remote skills.
-- **Repository index and docs:** Ask how to update `AGENTS.md`, `agent-routes/<category>.md`—including category, `trigger_condition`, and `activation` value `auto`, `ask`, or `manual`—and `README.md`.
+- **Repository index and docs:** Ask how to update `AGENTS.md`, `.agents/routes/<category>.md`—including category, `trigger_condition`, and `activation` value `auto`, `ask`, or `manual`—and `README.md`.
 - **Capability and quality trade-offs:** Ask upfront about any real trade-offs, such as reducing token or quota usage at the cost of robustness or output quality.
 
 When modular mode is selected, load and follow:
@@ -102,4 +102,4 @@ Whenever a skill is extracted from—or overlaps with—an existing agent, bot, 
 
 ## Step 6: update routing and documentation
 
-Apply the approved updates to `AGENTS.md`, the relevant `agent-routes/<category>.md` table, and `README.md`. Confirm all paths, UUIDs, and fallback URLs match the created files.
+Apply the approved updates to `AGENTS.md`, the relevant `.agents/routes/<category>.md` table, and `README.md`. Confirm all paths, UUIDs, and fallback URLs match the created files.

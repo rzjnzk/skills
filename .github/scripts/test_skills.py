@@ -447,14 +447,14 @@ def main():
                         f"outside its own header or a canonical 'Use skill:' block"
                     )
 
-    # 5. Validate 1-to-1 sync across AGENTS.md, agent-routes/*.md, skills/, and README.md.
+    # 5. Validate 1-to-1 sync across AGENTS.md, .agents/routes/*.md, skills/, and README.md.
     route_table_paths = []
     for line in agents_text.splitlines():
-        match = re.match(r"^\|\s*`([^`]+)`\s*\|\s*`(agent-routes/[^`]+\.md)`\s*\|", line)
+        match = re.match(r"^\|\s*`([^`]+)`\s*\|\s*`(\.agents/routes/[^`]+\.md)`\s*\|", line)
         if match:
             route_table_paths.append(match.group(2))
 
-    actual_routes = sorted(f"agent-routes/{p.name}" for p in (root / "agent-routes").glob("*.md"))
+    actual_routes = sorted(f".agents/routes/{p.name}" for p in (root / ".agents" / "routes").glob("*.md"))
     if sorted(route_table_paths) != actual_routes:
         errors.append(
             f"AGENTS.md route table mismatch: listed={sorted(route_table_paths)} actual={actual_routes}"
@@ -518,7 +518,7 @@ def main():
     skill_set = set(skills.keys())
     if set(routed_skills.keys()) != skill_set:
         errors.append(
-            f"skills/ vs agent-routes/ mismatch: missing={sorted(skill_set - set(routed_skills))}, "
+            f"skills/ vs .agents/routes/ mismatch: missing={sorted(skill_set - set(routed_skills))}, "
             f"extra={sorted(set(routed_skills) - skill_set)}"
         )
 

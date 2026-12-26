@@ -105,8 +105,8 @@ Resolution rules in full:
 
 ## Repository routing layout
 
-- `AGENTS.md` at the repository root acts as a lightweight category router pointing to `agent-routes/<category>.md`, keeping startup token overhead low as a repository grows.
-- Each `agent-routes/<category>.md` table uses the columns `skill_name`, `metadata.id`, `relative_path`, `purpose`, `trigger_condition`, and `activation`.
+- `AGENTS.md` at the repository root acts as a lightweight category router pointing to `.agents/routes/<category>.md`, keeping startup token overhead low as a repository grows.
+- Each `.agents/routes/<category>.md` table uses the columns `skill_name`, `metadata.id`, `relative_path`, `purpose`, `trigger_condition`, and `activation`.
 - Valid `activation` values are `auto`—apply automatically when `trigger_condition` matches, `ask`—ask the user before applying when `trigger_condition` matches, and `manual`—use only when explicitly invoked by the user or referenced by another skill.
 - Direct user instructions, project `AGENTS.md` files, and agent memory always override any `trigger_condition` or `activation` setting.
 - `README.md` at the repository root serves as a flat human-readable overview and is not required reading for AI agents.
