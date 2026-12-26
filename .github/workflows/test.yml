@@ -22,7 +22,7 @@ jobs:
                   EVENT_NAME: ${{ github.event_name }}
                   BEFORE_SHA: ${{ github.event.before }}
                   BASE_REF: ${{ github.base_ref }}
-              run: python3 .github/scripts/test_skills.py
+              run: sh .github/scripts/test-skills.sh
 
             - name: Ensure GitHub CLI supports gh skill
               run: |

@@ -92,6 +92,7 @@ For managed installations that copy individual skill folders without cloning roo
 | `delete-skill` | Original | Audit dependencies, present exact removal plans and repercussions upfront, and safely delete skills |
 | `use-skills` | Original | Load and consult the repository `AGENTS.md` routing index on demand |
 | `xai-usage-check` | Original | Probe xAI API spend, balances, and Grok usage sources in one report |
+| `minimise-image-generation-degradation` | Original | Track image generation indices, pass counts, and canonical source lineage to avoid multi-pass degradation |
 | `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Terse chat replies that preserve every technical fact |
 | `ultracave` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Maximum-compression variant of `caveman` |
 | `megacave` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Classical Chinese variant of `caveman` |

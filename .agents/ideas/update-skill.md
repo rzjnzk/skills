@@ -18,7 +18,7 @@ Provide a crisp, repeatable workflow whenever modifying an existing skill so rou
 4. **Sync repository surfaces:**
     - Update the skill's `purpose` in `.agents/routes/<category>.md` and `README.md` if its scope changed—leaving `trigger_condition` and `activation` untouched unless the user explicitly asked to change them.
     - Check whether any dependent `Use skill:` blocks across other skills need updated `arguments` or `context`, and update affected entries in `.agents/ideas/`.
-5. **Run repository validation:** Run local validation tests—such as `.github/scripts/test_skills.py`—to confirm zero regressions.
+5. **Run repository validation:** Run local validation tests—such as `.github/scripts/test-skills.sh`—to confirm zero regressions.
 
 ## Open Design Questions
 

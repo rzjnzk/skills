@@ -28,12 +28,13 @@ Classify every decision needed to perform the task accurately:
 
 1. **Auto-determined answers—near-certain:**
     - Determine an answer automatically only when explicit, definitive evidence exists in the invocation prompt, standing instructions, or verified prior context. Never auto-answer based on guesswork or unverified assumptions.
+    - Treat clear, definitive instructions from the user—including conditional instructions such as 'do X if Y' once condition Y is verified true, and later user instructions that override earlier ones—as decided. Do not ask redundant confirmation questions for decisions the user has already made unambiguously.
     - Always optimise token and quota efficiency automatically wherever doing so does not harm robustness, effectiveness, or output quality.
-    - Display every auto-determined question and its determined answer upfront, before asking any remaining questions.
-    - If every required question was auto-determined, still present the full list of questions and determined answers and wait for the user's confirmation before starting execution—giving the user a chance to fix any misinterpretation or override a standing default for this run.
+    - Display auto-determined questions and their determined answers upfront whenever presenting a question batch or pausing for confirmation.
+    - If every required decision is explicitly settled in the current prompt with no remaining uncertainty, proceed directly to execution without an extra confirmation pause—**unless** key answers were inferred from standing defaults or prior context rather than stated explicitly, or the action is destructive, irreversible, privacy-sensitive, or expensive in usage to reverse if misunderstood, in which case present the determined answers and wait for confirmation first.
 
 2. **Likely answers—probable but not certain:**
-    - When context strongly suggests an answer without making it certain, frame it as a direct confirmation question—for example, `'Do you want ...?'`.
+    - When context strongly suggests an answer without making it certain, frame it as a direct confirmation question—for example, 'Do you want ...?'.
     - If the user declines the suggested answer, treat the question as open and gather their explicit preference before proceeding on that point.
 
 3. **Open questions—cannot or should not be auto-determined:**
@@ -48,11 +49,11 @@ Classify every decision needed to perform the task accurately:
 
 ## Phase 2: autonomous execution and deferred stop-point fallback
 
-Once upfront answers are confirmed, work autonomously toward completion. Ideally, no further questions arise.
+Once upfront answers are confirmed—or directly settled by explicit instructions—work autonomously toward completion. Ideally, no further questions arise.
 
 If an unexpected question emerges mid-task—for example, from an invalidated assumption or an unforeseen edge case:
 
-1. **Defer as long as possible:** Do not stop immediately if independent autonomous work can still be completed safely without the answer. Record the question and continue completing all unblocked work.
+1. **Defer whenever asking would pause work:** Do not stop autonomous execution if independent work can still be completed safely without the answer. Record the question and finish all unblocked work first. If the host provides a non-blocking question GUI that lets autonomous work continue uninterrupted while the user answers at their convenience, surfacing the question there as it arises is acceptable.
 2. **Stop only when blocked:** Pause only once no further safe autonomous progress can be made without at least one unanswered question.
 3. **Order the stop-point cleanly:**
     - Ask the **required blocking questions first**, clearly labelled as required to continue.

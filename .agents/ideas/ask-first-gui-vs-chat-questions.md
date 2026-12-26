@@ -1,6 +1,6 @@
 # Idea: `ask-first` GUI Popups Versus Numbered Chat Questions
 
-- **Status:** Planned alteration to `ask-first`—or optional modular companion skill
+- **Status:** Planned alteration to `ask-first`—or optional modular companion skill; `ask-first` already permits non-blocking mid-run GUI questions, while the full initial-batch and blocking-popup policy remains open
 - **Related skills and ideas:** `ask-first`, [`clear-and-concise-explanations.md`](clear-and-concise-explanations.md)
 
 ## Problem Statement
