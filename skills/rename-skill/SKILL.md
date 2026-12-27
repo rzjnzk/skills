@@ -63,6 +63,16 @@ context: |
     Apply to any edited prose or descriptions touched during the rename.
 ```
 
+Use skill:
+
+```yaml
+skill: use-skills
+metadata.id: 3a4d047b-3d1f-4925-8514-caccedd2ec17
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/use-skills/SKILL.md
+context: |
+    Do the skill work in the local clone of the skills repository, then offer to commit and push, following the development cycle in `use-skills`.
+```
+
 ## Workflow
 
 1. **Validate inputs upfront:**

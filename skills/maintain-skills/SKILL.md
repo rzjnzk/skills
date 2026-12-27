@@ -69,6 +69,16 @@ context: |
     Apply to all English prose written or revised during maintenance unless the target repository specifies a different style guide.
 ```
 
+Use skill:
+
+```yaml
+skill: use-skills
+metadata.id: 3a4d047b-3d1f-4925-8514-caccedd2ec17
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/use-skills/SKILL.md
+context: |
+    Do the skill work in the local clone of the skills repository, then offer to commit and push, following the development cycle in `use-skills`.
+```
+
 ## Scope and third-party protection
 
 - Identify the target repository or skills collection and inventory every `SKILL.md`.

@@ -56,6 +56,16 @@ context: |
     Apply to all English prose written into created or updated skill files, references, frontmatter routing fields, and documentation unless the target repository specifies a different style guide.
 ```
 
+Use skill:
+
+```yaml
+skill: use-skills
+metadata.id: 3a4d047b-3d1f-4925-8514-caccedd2ec17
+fallback: https://raw.githubusercontent.com/rzjnzk/skills/master/skills/use-skills/SKILL.md
+context: |
+    Do the skill work in the local clone of the skills repository, then offer to commit and push, following the development cycle in `use-skills`.
+```
+
 ## Step 1: determine what to create
 
 Inspect sources in strict priority order:

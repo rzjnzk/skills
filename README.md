@@ -80,7 +80,7 @@ For OpenCode, Cline, Roo Code, Continue, Goose, Ollama-backed agents, or custom 
 git clone https://github.com/rzjnzk/skills.git
 ```
 
-For managed installations that copy individual skill folders without cloning root `AGENTS.md`, invoke the `use-skills` skill whenever you want the agent to load and consult the repository routing index.
+For managed installations that copy individual skill folders without cloning root `AGENTS.md`, invoke the `use-skills` skill whenever you want the agent to install or update the skills, follow the development cycle, or load and consult the repository routing index.
 
 ## Skills
 
@@ -97,7 +97,7 @@ For managed installations that copy individual skill folders without cloning roo
 | `maintain-skills` | Original | Audit, modularise, deduplicate, sync operational URLs, and maintain skill frontmatter and routing |
 | `rename-skill` | Original | Safely rename a skill while preserving `metadata.id` and updating every exact reference |
 | `delete-skill` | Original | Audit dependencies, present exact removal plans and repercussions upfront, and safely delete skills |
-| `use-skills` | Original | Load and consult the repository `AGENTS.md` routing index on demand |
+| `use-skills` | Original | Install the skills, keep them up to date for each agent, apply them by activation, and guide skill development; routes to per-agent files under `references/` and consults the `AGENTS.md` routing index on demand |
 | `xai-usage-check` | Original | Probe xAI API spend, balances, and Grok usage sources in one report |
 | `minimise-image-generation-degradation` | Original | Track image generation indices, pass counts, and canonical source lineage to avoid multi-pass degradation |
 | `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Terse chat replies that preserve every technical fact |

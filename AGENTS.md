@@ -51,3 +51,7 @@ Whenever a skill is added, renamed, deleted, split, merged, or otherwise refacto
 ## Skill ideas
 
 Store new skill ideas and planned alterations to existing skills in `.agents/ideas/`—indexed in `.agents/ideas/README.md`—rather than adding them to `AGENTS.md`. Whenever any implemented skill or skill idea changes, review `.agents/ideas/` and update only the affected idea files and `.agents/ideas/README.md` so no idea assumes an outdated implementation, name, or superseded skill.
+
+## TODO
+
+- TODO, not implemented: support per-agent activation overrides, so each agent or solution can set its own `auto`, `ask`, or `manual` setting per skill instead of the single `metadata.activation` value.

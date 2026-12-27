@@ -1,0 +1,298 @@
+#!/bin/sh
+#
+# NAME
+#     grok-sync - stage changed skills for the Grok Bot skill library
+#
+# SYNOPSIS
+#     sh skills/use-skills/scripts/grok-sync
+#     sh skills/use-skills/scripts/grok-sync --done <hash>
+#     sh skills/use-skills/scripts/grok-sync --help
+#
+# DESCRIPTION
+#     Pulls the clone at `/workspace/skills-sync`, cloning
+#     `https://github.com/rzjnzk/skills` first if the clone is missing, and
+#     compares its `HEAD` with the hash stored in
+#     `/home/box/agent-data/skills-sync/last-synced`.
+#
+#     For each skill folder whose files changed since that hash, or for every
+#     skill folder when the state file is missing or names an unknown commit,
+#     it writes `/workspace/skills-stage/<slug>/` containing:
+#
+#     - `DESC.txt`: the frontmatter `description`, unfolded to one line.
+#     - `BODY.md`: `SKILL.md` without its frontmatter.
+#     - `files/`: the skill's other files, with subfolders such as
+#       `references/`, `scripts/`, and `assets/` kept as they are and loose
+#       files placed under `assets/`. Omitted when the skill has no other
+#       files.
+#
+#     It prints one slug per line, then `REMOVED <slug>` for each skill folder
+#     deleted since the stored hash, then `HEAD <hash>`. When `HEAD` equals
+#     the stored hash, it prints only `HEAD <hash>`. It never writes the
+#     state file itself.
+#
+# OPTIONS
+#     --done <hash>
+#         Write <hash> to the state file after the staged skills are saved.
+#     -h, --help
+#         Print this help text.
+#
+# DEPENDENCIES
+#     - POSIX-compliant shell.
+#     - `git`.
+#     - POSIX `sed`, `find`, and `sort`.
+#
+# AUTHORS
+#     Robert Zack Jaidyn Norris-Karr
+
+set -e
+
+_indent="    "
+
+_t_reset="$(tput sgr0 2> /dev/null || :)"
+_t_f_red="$(tput setaf 1 2> /dev/null || :)"
+
+_repo="/workspace/skills-sync"
+_url="https://github.com/rzjnzk/skills"
+_state_dir="/home/box/agent-data/skills-sync"
+_state="${_state_dir}/last-synced"
+_stage="/workspace/skills-stage"
+
+_fail()
+{
+    printf "%s\n" "${_t_f_red}Error:${_t_reset} grok-sync: ${1}" 1>&2
+
+    exit 1
+}
+
+_print_help()
+{
+    sed -n "3,/^$/p" "${0}" | sed "s/^# \{0,1\}//"
+}
+
+# Print the frontmatter `description` of a `SKILL.md` as one line.
+_description()
+{
+    sed -n "1,/^---$/p" "${1}" \
+    | sed -n \
+        "
+            1d;
+            /^---$/q;
+            p;
+        " \
+    | sed -n \
+        "
+            /^description:/,\$ {
+                /^description:/ !{
+                    /^[^ ]/q;
+                };
+                s/^description:[ ]*//;
+                s/^[>|][-+]\{0,1\}[ ]*\$//;
+                s/^[ ][ ]*//;
+                p;
+            }
+        " \
+    | sed "/^$/d" \
+    | sed -n \
+        "
+            H;
+            \$ {
+                g;
+                s/^\n//;
+                s/\n/ /g;
+                p;
+            }
+        "
+
+    printf "\n"
+}
+
+# Print \`SKILL.md\` without its frontmatter, dropping leading blank lines.
+_body()
+{
+    sed -n "1,/^---$/!p" "${1}" \
+    | sed "1d" \
+    | sed "/./,\$!d"
+}
+
+# Stage one skill folder.
+_stage_skill()
+{
+    _ss_slug="${1}"
+    _ss_src="${_repo}/skills/${_ss_slug}"
+    _ss_dst="${_stage}/${_ss_slug}"
+
+    mkdir -p -- "${_ss_dst}"
+
+    _description "${_ss_src}/SKILL.md" > "${_ss_dst}/DESC.txt"
+    _body "${_ss_src}/SKILL.md" > "${_ss_dst}/BODY.md"
+
+    for \
+        _ss_entry in "${_ss_src}/"* "${_ss_src}/".[!.]*
+    do
+        if
+            ! test -e "${_ss_entry}"
+        then
+            continue
+        fi
+
+        _ss_name="${_ss_entry##*/}"
+
+        if
+            test "${_ss_name}" = "SKILL.md"
+        then
+            continue
+        fi
+
+        if
+            test -d "${_ss_entry}"
+        then
+            mkdir -p -- "${_ss_dst}/files"
+            cp -R -- "${_ss_entry}" "${_ss_dst}/files/"
+        else
+            mkdir -p -- "${_ss_dst}/files/assets"
+            cp -- "${_ss_entry}" "${_ss_dst}/files/assets/"
+        fi
+    done
+}
+
+# List the skill folders present at a commit, one slug per line.
+_skills_at()
+{
+    git -C "${_repo}" ls-tree -r --name-only "${1}" -- skills \
+    | sed -n "s|^skills/\\([^/]*\\)/SKILL\\.md$|\\1|p" \
+    | sort -u
+}
+
+# BEGIN Main.
+
+if
+    test "${#}" -ge 1
+then
+    if
+        test "${1}" = "-h" \
+        || test "${1}" = "--help"
+    then
+        _print_help
+
+        exit 0
+    elif
+        test "${1}" = "--done"
+    then
+        if
+            test "${#}" -ne 2 \
+            || ! printf "%s\n" "${2}" | sed -n "/^[0-9a-f]\{7,40\}$/p" | sed -n "1p" | sed -n "/./p" > /dev/null
+        then
+            _fail "\`--done\` needs one commit hash."
+        fi
+
+        mkdir -p -- "${_state_dir}"
+        printf "%s\n" "${2}" > "${_state}"
+
+        exit 0
+    else
+        _fail "unknown option \`${1}\`. Run with \`--help\`."
+    fi
+fi
+
+if
+    ! test -d "${_repo}/.git"
+then
+    git clone --quiet --branch master "${_url}" "${_repo}" \
+        || _fail "could not clone \`${_url}\`."
+fi
+
+git -C "${_repo}" pull --quiet --ff-only \
+    || _fail "\`git pull --ff-only\` failed in \`${_repo}\`."
+
+_head="$(git -C "${_repo}" rev-parse HEAD)"
+
+_last=""
+
+if
+    test -f "${_state}"
+then
+    _last="$(sed -n "1p" "${_state}" | sed "s/[^0-9a-f]//g")"
+fi
+
+if
+    test -n "${_last}" \
+    && ! git -C "${_repo}" cat-file -e "${_last}^{commit}" 2> /dev/null
+then
+    _last=""
+fi
+
+rm -rf -- "${_stage}"
+mkdir -p -- "${_stage}"
+
+_current="$(_skills_at "${_head}")"
+
+if
+    test -z "${_last}"
+then
+    _changed="${_current}"
+    _removed=""
+elif
+    test "${_last}" = "${_head}"
+then
+    _changed=""
+    _removed=""
+else
+    _previous="$(_skills_at "${_last}")"
+
+    _touched="$(
+        git -C "${_repo}" diff --name-only --no-renames "${_last}" "${_head}" -- skills \
+        | sed -n "s|^skills/\\([^/]*\\)/.*|\\1|p" \
+        | sort -u
+    )"
+
+    _changed=""
+    _removed=""
+
+    for \
+        _slug in ${_touched} ${_current}
+    do
+        if
+            printf "%s\n" "${_current}" | sed -n "/^${_slug}$/p" > /dev/null \
+            && test -n "$(printf "%s\n" "${_current}" | sed -n "/^${_slug}$/p")"
+        then
+            if
+                test -z "${_last}" \
+                || test -n "$(printf "%s\n" "${_touched}" | sed -n "/^${_slug}$/p")" \
+                || test -z "$(printf "%s\n" "${_previous}" | sed -n "/^${_slug}$/p")"
+            then
+                if
+                    test -z "$(printf " %s " "${_changed}" | sed -n "/ ${_slug} /p")"
+                then
+                    _changed="${_changed} ${_slug}"
+                fi
+            fi
+        fi
+    done
+
+    for \
+        _slug in ${_previous}
+    do
+        if
+            test -z "$(printf "%s\n" "${_current}" | sed -n "/^${_slug}$/p")"
+        then
+            _removed="${_removed} ${_slug}"
+        fi
+    done
+fi
+
+for \
+    _slug in ${_changed}
+do
+    _stage_skill "${_slug}"
+    printf "%s\n" "${_slug}"
+done
+
+for \
+    _slug in ${_removed}
+do
+    printf "REMOVED %s\n" "${_slug}"
+done
+
+printf "HEAD %s\n" "${_head}"
+
+# END Main.
